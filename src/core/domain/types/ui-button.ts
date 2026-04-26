@@ -1,3 +1,4 @@
+import { isRecord } from '@/common/type-guards';
 export const UI_BUTTON_KINDS = ['reply', 'callback', 'url'] as const;
 
 export type UiButtonKind = (typeof UI_BUTTON_KINDS)[number];
@@ -22,8 +23,4 @@ export function isUiButton(value: unknown): value is UiButton {
     typeof value.kind === 'string' &&
     UI_BUTTON_KINDS.includes(value.kind as UiButtonKind)
   );
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

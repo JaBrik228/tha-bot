@@ -3,11 +3,12 @@ import { LoggerModule } from 'nestjs-pino';
 
 import { ChannelAdaptersModule } from './channels/channel-adapters.module';
 import { AppConfigModule } from './config/app-config.module';
+import { ContentModule } from './content';
 import { CoreModule } from './core/core.module';
 import { HealthModule } from './health/health.module';
-import { DatabaseModule } from './infrastructure/database/database.module';
-import { QueueModule } from './infrastructure/queue/queue.module';
-import { RedisModule } from './infrastructure/redis/redis.module';
+import { DbModule } from './infra/db/db.module';
+import { QueueModule } from './infra/queue/queue.module';
+import { RedisModule } from './infra/redis/redis.module';
 
 @Module({
   imports: [
@@ -27,10 +28,11 @@ import { RedisModule } from './infrastructure/redis/redis.module';
               },
       },
     }),
-    CoreModule,
-    DatabaseModule,
+    ContentModule,
+    DbModule,
     RedisModule,
     QueueModule,
+    CoreModule,
     ChannelAdaptersModule,
     HealthModule,
   ],

@@ -11,7 +11,9 @@ export const envValidationSchema = Joi.object({
   LOG_LEVEL: Joi.string()
     .valid('fatal', 'error', 'warn', 'info', 'debug', 'trace', 'silent')
     .default('info'),
-  DATABASE_URL: Joi.string().uri({ scheme: ['postgresql', 'postgres'] }).required(),
+  DATABASE_URL: Joi.string()
+    .uri({ scheme: ['postgresql', 'postgres'] })
+    .required(),
   REDIS_HOST: Joi.string().hostname().default('localhost'),
   REDIS_PORT: Joi.number().port().default(6379),
   REDIS_PASSWORD: Joi.string().allow('').default(''),
@@ -19,4 +21,14 @@ export const envValidationSchema = Joi.object({
   REDIS_KEY_PREFIX: Joi.string().default('bot:'),
   BULLMQ_PREFIX: Joi.string().default('bot'),
   CORS_ORIGIN: Joi.string().allow('').default(''),
+  TELEGRAM_BOT_TOKEN: Joi.when('NODE_ENV', {
+    is: 'production',
+    then: Joi.string().required(),
+    otherwise: Joi.string().allow('').default(''),
+  }),
+  MAX_BOT_TOKEN: Joi.when('NODE_ENV', {
+    is: 'production',
+    then: Joi.string().required(),
+    otherwise: Joi.string().allow('').default(''),
+  }),
 });

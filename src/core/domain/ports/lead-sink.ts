@@ -1,18 +1,24 @@
-import { Lead } from '../types';
+import { DeliveryResult, Lead } from '../types';
 
-export interface LeadDraft {
-  channel: Lead['channel'];
-  externalUserId: string;
-  name?: string;
-  phone?: string;
-  email?: string;
+export interface LeadDestination {
+  id: string;
+  kind: string;
+  name: string;
+  config: Record<string, unknown>;
   metadata?: Record<string, unknown>;
 }
 
+export interface LeadDeliveryContext {
+  eventType: string;
+  attempt: number;
+  jobId?: string;
+}
+
 export interface LeadSink {
-  upsertLead(lead: LeadDraft): Promise<Lead>;
-  findLeadByExternalUser(
-    channel: Lead['channel'],
-    externalUserId: string,
-  ): Promise<Lead | null>;
+  readonly kind: string;
+  deliver(
+    lead: Lead,
+    destination: LeadDestination,
+    context: LeadDeliveryContext,
+  ): Promise<DeliveryResult>;
 }

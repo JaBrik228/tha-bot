@@ -18,6 +18,12 @@ export interface AppConfig {
   bullmq: {
     prefix: string;
   };
+  telegram: {
+    botToken: string;
+  };
+  max: {
+    botToken: string;
+  };
 }
 
 export default (): AppConfig => ({
@@ -39,5 +45,11 @@ export default (): AppConfig => ({
   },
   bullmq: {
     prefix: process.env.BULLMQ_PREFIX ?? 'bot',
+  },
+  telegram: {
+    botToken: process.env.TELEGRAM_BOT_TOKEN ?? '',
+  },
+  max: {
+    botToken: process.env.MAX_BOT_TOKEN ?? '',
   },
 });

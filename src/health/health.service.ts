@@ -1,8 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
 import Redis from 'ioredis';
 
-import { PrismaService } from '../infrastructure/database/prisma.service';
-import { REDIS_CLIENT } from '../infrastructure/redis/redis.constants';
+import { PrismaService } from '../infra/db/prisma.service';
+import { REDIS_CLIENT } from '../infra/redis/redis.constants';
 
 export interface HealthStatus {
   status: 'ok' | 'degraded';

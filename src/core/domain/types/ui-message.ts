@@ -1,4 +1,5 @@
-import { isUiButton, UiButton } from './ui-button';
+import { isRecord } from '@/common/type-guards';
+import { isUiButton, type UiButton } from './ui-button';
 
 export const UI_MESSAGE_KINDS = ['text'] as const;
 
@@ -29,8 +30,4 @@ export function isUiMessage(value: unknown): value is UiMessage {
     typeof value.text === 'string' &&
     hasValidButtons
   );
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

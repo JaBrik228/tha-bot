@@ -1,4 +1,5 @@
-import { Channel, isChannel } from './channel';
+import { isRecord } from '@/common/type-guards';
+import { type Channel, isChannel } from './channel';
 
 export const INCOMING_EVENT_TYPES = [
   'message.text',
@@ -17,6 +18,7 @@ export interface IncomingEvent {
   channel: Channel;
   chatId: string;
   userId: string;
+  username?: string;
   text?: string;
   command?: string;
   payload?: Record<string, unknown>;
@@ -37,8 +39,4 @@ export function isIncomingEvent(value: unknown): value is IncomingEvent {
     typeof value.chatId === 'string' &&
     typeof value.userId === 'string'
   );
-}
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
 }

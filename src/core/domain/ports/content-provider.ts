@@ -1,4 +1,6 @@
-import { Channel } from '../types';
+import { Channel, ScreenDefinition } from '../types';
+
+export const CONTENT_PROVIDER = Symbol('CONTENT_PROVIDER');
 
 export interface ContentLookup {
   key: string;
@@ -9,4 +11,5 @@ export interface ContentLookup {
 
 export interface ContentProvider {
   getText(lookup: ContentLookup): Promise<string>;
+  getScreen(screenId: string): Promise<ScreenDefinition>;
 }

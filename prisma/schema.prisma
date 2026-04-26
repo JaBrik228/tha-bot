@@ -6,3 +6,239 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
+enum Channel {
+  TELEGRAM @map("telegram")
+  MAX      @map("max")
+  VK       @map("vk")
+
+  @@map("channel")
+}
+
+enum LeadType {
+  RESERVATION @map("reservation")
+  FEEDBACK    @map("feedback")
+  PROMO       @map("promo")
+
+  @@map("lead_type")
+}
+
+enum LeadStatus {
+  NEW    @map("new")
+  QUEUED @map("queued")
+  SENT   @map("sent")
+  FAILED @map("failed")
+  CLOSED @map("closed")
+
+  @@map("lead_status")
+}
+
+enum DeliveryStatus {
+  PENDING @map("pending")
+  SENT    @map("sent")
+  FAILED  @map("failed")
+
+  @@map("delivery_status")
+}
+
+enum MessageDirection {
+  INBOUND  @map("inbound")
+  OUTBOUND @map("outbound")
+
+  @@map("message_direction")
+}
+
+enum ProcessedUpdateStatus {
+  RECEIVED  @map("received")
+  PROCESSED @map("processed")
+  FAILED    @map("failed")
+
+  @@map("processed_update_status")
+}
+
+model ChannelUser {
+  id             String         @id @default(cuid())
+  channel        Channel
+  externalUserId String
+  username       String?
+  displayName    String?
+  profileData    Json?
+  firstSeenAt    DateTime       @default(now())
+  lastSeenAt     DateTime       @default(now())
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  conversations  Conversation[]
+  leads          Lead[]
+  messageLogs    MessageLog[]
+
+  @@unique([channel, externalUserId])
+  @@index([channel])
+  @@index([externalUserId])
+  @@index([createdAt])
+  @@map("channel_users")
+}
+
+model Conversation {
+  id             String       @id @default(cuid())
+  channel        Channel
+  externalChatId String
+  channelUserId  String?
+  currentState   String       @default("idle")
+  stateData      Json         @default("{}")
+  metadata       Json?
+  createdAt      DateTime     @default(now())
+  updatedAt      DateTime     @updatedAt
+  closedAt       DateTime?
+  channelUser    ChannelUser? @relation(fields: [channelUserId], references: [id], onDelete: SetNull)
+  leads          Lead[]
+  messageLogs    MessageLog[]
+
+  @@unique([channel, externalChatId])
+  @@index([channel])
+  @@index([channelUserId])
+  @@index([currentState])
+  @@index([createdAt])
+  @@map("conversations")
+}
+
+model Lead {
+  id             String         @id @default(cuid())
+  type           LeadType
+  status         LeadStatus     @default(NEW)
+  channel        Channel
+  externalUserId String
+  channelUserId  String?
+  conversationId String?
+  idempotencyKey String?
+  payload        Json
+  customerData   Json?
+  metadata       Json?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  closedAt       DateTime?
+  channelUser    ChannelUser?   @relation(fields: [channelUserId], references: [id], onDelete: SetNull)
+  conversation   Conversation?  @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  deliveries     LeadDelivery[]
+  messageLogs    MessageLog[]
+
+  @@index([channel])
+  @@index([externalUserId])
+  @@index([status])
+  @@index([createdAt])
+  @@index([type])
+  @@index([channelUserId])
+  @@index([conversationId])
+  @@unique([idempotencyKey])
+  @@map("leads")
+}
+
+model LeadDelivery {
+  id            String                  @id @default(cuid())
+  leadId        String
+  destinationId String?
+  status        DeliveryStatus          @default(PENDING)
+  attemptCount  Int                     @default(0)
+  requestData   Json?
+  responseData  Json?
+  errorCode     String?
+  errorMessage  String?
+  createdAt     DateTime                @default(now())
+  updatedAt     DateTime                @updatedAt
+  sentAt        DateTime?
+  lead          Lead                    @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  destination   IntegrationDestination? @relation(fields: [destinationId], references: [id], onDelete: SetNull)
+
+  @@index([leadId])
+  @@index([destinationId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("lead_deliveries")
+}
+
+model MessageLog {
+  id                String           @id @default(cuid())
+  channel           Channel
+  direction         MessageDirection
+  externalUserId    String?
+  externalChatId    String?
+  externalMessageId String?
+  externalUpdateId  String?
+  eventType         String?
+  text              String?
+  payload           Json?
+  botResponse       Json?
+  channelUserId     String?
+  conversationId    String?
+  leadId            String?
+  createdAt         DateTime         @default(now())
+  channelUser       ChannelUser?     @relation(fields: [channelUserId], references: [id], onDelete: SetNull)
+  conversation      Conversation?    @relation(fields: [conversationId], references: [id], onDelete: SetNull)
+  lead              Lead?            @relation(fields: [leadId], references: [id], onDelete: SetNull)
+
+  @@index([channel])
+  @@index([externalUserId])
+  @@index([externalMessageId])
+  @@index([externalUpdateId])
+  @@index([conversationId])
+  @@index([leadId])
+  @@index([createdAt])
+  @@map("message_logs")
+}
+
+model MediaAsset {
+  id              String   @id @default(cuid())
+  channel         Channel?
+  externalMediaId String?
+  url             String?
+  storageKey      String?
+  mimeType        String?
+  fileName        String?
+  sizeBytes       BigInt?
+  metadata        Json?
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  @@unique([channel, externalMediaId])
+  @@index([channel])
+  @@index([externalMediaId])
+  @@index([createdAt])
+  @@map("media_assets")
+}
+
+model IntegrationDestination {
+  id             String         @id @default(cuid())
+  name           String
+  kind           String
+  isEnabled      Boolean        @default(true)
+  eventTypes     String[]       @default([])
+  config         Json
+  metadata       Json?
+  createdAt      DateTime       @default(now())
+  updatedAt      DateTime       @updatedAt
+  leadDeliveries LeadDelivery[]
+
+  @@index([isEnabled])
+  @@index([kind])
+  @@index([createdAt])
+  @@map("integration_destinations")
+}
+
+model ProcessedUpdate {
+  id           String                @id @default(cuid())
+  channel      Channel
+  updateId     String
+  status       ProcessedUpdateStatus @default(RECEIVED)
+  payload      Json
+  errorMessage String?
+  receivedAt   DateTime              @default(now())
+  processedAt  DateTime?
+  createdAt    DateTime              @default(now())
+  updatedAt    DateTime              @updatedAt
+
+  @@unique([channel, updateId])
+  @@index([channel])
+  @@index([updateId])
+  @@index([status])
+  @@index([createdAt])
+  @@map("processed_updates")
+}

@@ -18,9 +18,10 @@
     "forceConsistentCasingInFileNames": true,
     "skipLibCheck": true,
     "paths": {
+      "@/*": ["src/*"],
       "@app/*": ["src/*"],
       "@core/*": ["src/core/*"],
-      "@infrastructure/*": ["src/infrastructure/*"]
+      "@infra/*": ["src/infra/*"]
     }
   }
 }
