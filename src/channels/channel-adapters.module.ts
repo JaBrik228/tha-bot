@@ -1,5 +1,6 @@
 import { Module } from '@nestjs/common';
 
+import { MaxModule } from './max/max.module';
 import { TelegramModule } from './telegram/telegram.module';
 
 /*
@@ -10,6 +11,6 @@ import { TelegramModule } from './telegram/telegram.module';
  * Scenario handlers and core services must stay platform-agnostic.
  */
 @Module({
-  imports: [TelegramModule],
+  imports: [TelegramModule, MaxModule],
 })
 export class ChannelAdaptersModule {}
