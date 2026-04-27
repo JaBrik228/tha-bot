@@ -1,5 +1,12 @@
-import { IncomingUpdateProcessor } from '@/channels/incoming-update.processor';
-import { DeliveryResult, IncomingEvent } from '@/core/domain';
+import {
+  CallbackAcknowledgingAdapter,
+  IncomingUpdateProcessor,
+} from '@/channels/incoming-update.processor';
+import {
+  BotResponse,
+  DeliveryResult,
+  IncomingEvent,
+} from '@/core/domain';
 import { FlowEngineService } from '@/core/flow';
 
 const event: IncomingEvent = {
@@ -15,10 +22,13 @@ const event: IncomingEvent = {
 };
 
 describe('IncomingUpdateProcessor', () => {
-  const flowEngine = {
-    handle: jest.fn(),
+  const handleMock: jest.MockedFunction<FlowEngineService['handle']> = jest.fn();
+  const flowEngine: Pick<FlowEngineService, 'handle'> = {
+    handle: handleMock,
   };
-  const adapter = {
+  const adapter: jest.Mocked<
+    CallbackAcknowledgingAdapter<{ update_id: number }>
+  > = {
     channel: 'telegram' as const,
     normalize: jest.fn(),
     render: jest.fn(),
@@ -36,25 +46,35 @@ describe('IncomingUpdateProcessor', () => {
   it('acknowledges callbacks and processes normalized events through the flow', async () => {
     adapter.normalize.mockResolvedValue([event]);
     adapter.deliver.mockResolvedValue([sentResult()]);
-    flowEngine.handle.mockImplementation(async (_event, deliver) => {
-      await deliver({ messages: [{ kind: 'text', text: 'Hello' }] });
-    });
+    handleMock.mockImplementation(
+      async (_event, deliverResponse = (): Promise<void> => Promise.resolve()) => {
+      const response: BotResponse = {
+        messages: [{ kind: 'text', text: 'Hello' }],
+      };
+
+      await deliverResponse(response);
+
+      return response;
+      },
+    );
 
     await processor.processUpdate({ update_id: 1 }, adapter, {
       deliveryFailureMessage: 'Delivery failed.',
     });
 
-    expect(adapter.answerCallback).toHaveBeenCalledWith(event);
-    expect(flowEngine.handle).toHaveBeenCalledWith(event, expect.any(Function));
-    expect(adapter.deliver).toHaveBeenCalledWith(
-      { messages: [{ kind: 'text', text: 'Hello' }] },
-      expect.objectContaining({
-        channel: 'telegram',
-        chatId: 'chat-1',
-        userId: 'user-1',
-        correlationId: 'event-1',
-      }),
-    );
+    expect(adapter.answerCallback.mock.calls).toEqual([[event]]);
+    expect(handleMock.mock.calls).toHaveLength(1);
+    expect(handleMock.mock.calls[0]?.[0]).toBe(event);
+    expect(adapter.deliver.mock.calls).toHaveLength(1);
+    expect(adapter.deliver.mock.calls[0]?.[0]).toEqual({
+      messages: [{ kind: 'text', text: 'Hello' }],
+    });
+    expect(adapter.deliver.mock.calls[0]?.[1]).toMatchObject({
+      channel: 'telegram',
+      chatId: 'chat-1',
+      userId: 'user-1',
+      correlationId: 'event-1',
+    });
   });
 
   it('delivers intercepted responses without entering the regular flow', async () => {
@@ -68,11 +88,12 @@ describe('IncomingUpdateProcessor', () => {
       }),
     });
 
-    expect(flowEngine.handle).not.toHaveBeenCalled();
-    expect(adapter.deliver).toHaveBeenCalledWith(
-      { messages: [{ kind: 'text', text: 'Intercepted' }] },
-      expect.any(Object),
-    );
+    expect(handleMock.mock.calls).toHaveLength(0);
+    expect(adapter.deliver.mock.calls).toHaveLength(1);
+    expect(adapter.deliver.mock.calls[0]?.[0]).toEqual({
+      messages: [{ kind: 'text', text: 'Intercepted' }],
+    });
+    expect(adapter.deliver.mock.calls[0]?.[1]).toEqual(expect.any(Object));
   });
 
   it('throws when response delivery fails', async () => {
@@ -86,9 +107,17 @@ describe('IncomingUpdateProcessor', () => {
         },
       }),
     ]);
-    flowEngine.handle.mockImplementation(async (_event, deliver) => {
-      await deliver({ messages: [{ kind: 'text', text: 'Hello' }] });
-    });
+    handleMock.mockImplementation(
+      async (_event, deliverResponse = (): Promise<void> => Promise.resolve()) => {
+        const response: BotResponse = {
+          messages: [{ kind: 'text', text: 'Hello' }],
+        };
+
+        await deliverResponse(response);
+
+        return response;
+      },
+    );
 
     await expect(
       processor.processUpdate({ update_id: 1 }, adapter, {

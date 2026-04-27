@@ -3,6 +3,7 @@ import {
   createFlowTestHarness,
   findButton,
 } from '../../support/flow-harness';
+import { isRecord } from '@/common/type-guards';
 
 describe('FlowEngine integration with fake repositories', () => {
   it('persists navigation state through real handlers and fake stores', async () => {
@@ -43,19 +44,24 @@ describe('FlowEngine integration with fake repositories', () => {
     expect(response.messages[0]?.metadata).toMatchObject({
       state: 'reservation.completed',
     });
-    expect(harness.leadStore.allLeads()).toEqual([
-      expect.objectContaining({
-        type: 'reservation',
-        status: 'queued',
-        channel: 'max',
-        externalUserId: channel.userId,
-        phone: '+79991112233',
-        payload: expect.objectContaining({
-          dateTimeRaw: 'May 1 at 20:00',
-          guestCount: 4,
-        }),
-      }),
-    ]);
+    const [lead] = harness.leadStore.allLeads();
+
+    expect(lead).toBeDefined();
+    expect(lead?.type).toBe('reservation');
+    expect(lead?.status).toBe('queued');
+    expect(lead?.channel).toBe('max');
+    expect(lead?.externalUserId).toBe(channel.userId);
+    expect(lead?.phone).toBe('+79991112233');
+    expect(isRecord(lead?.payload)).toBe(true);
+
+    if (!isRecord(lead?.payload)) {
+      throw new Error('Expected reservation lead payload to be an object.');
+    }
+
+    expect(lead.payload).toMatchObject({
+      dateTimeRaw: 'May 1 at 20:00',
+      guestCount: 4,
+    });
     expect(harness.leadDeliveryQueue.enqueuedLeads).toHaveLength(1);
   });
 

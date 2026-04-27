@@ -27,16 +27,20 @@ describe('MediaAssetService', () => {
     mediaAssetsRepository.findById.mockResolvedValue(null);
     mediaAssetsRepository.findByStorageKey.mockResolvedValue(null);
 
-    await expect(
-      service.resolveForChannel('general', 'telegram'),
-    ).resolves.toEqual({
-      id: 'general',
-      url: 'https://example.com/content-assets/general.png',
-      storageKey: 'general',
-      mimeType: 'image/png',
-      fileName: 'general.png',
-      localPath: expect.stringContaining('content'),
-    });
+    const asset = await service.resolveForChannel('general', 'telegram');
+
+    expect(asset).not.toBeNull();
+
+    if (!asset) {
+      throw new Error('Expected bundled content media to resolve.');
+    }
+
+    expect(asset.id).toBe('general');
+    expect(asset.url).toBe('https://example.com/content-assets/general.png');
+    expect(asset.storageKey).toBe('general');
+    expect(asset.mimeType).toBe('image/png');
+    expect(asset.fileName).toBe('general.png');
+    expect(asset.localPath).toEqual(expect.stringContaining('content'));
     expect(mediaAssetsRepository.findById).not.toHaveBeenCalled();
     expect(mediaAssetsRepository.findByStorageKey).not.toHaveBeenCalled();
   });

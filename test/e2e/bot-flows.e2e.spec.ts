@@ -3,6 +3,7 @@ import {
   createFlowTestHarness,
   findButton,
 } from '../support/flow-harness';
+import { isRecord } from '@/common/type-guards';
 
 describe.each(['telegram', 'max'] as const)(
   'bot E2E flows through fake %s channel',
@@ -53,18 +54,23 @@ describe.each(['telegram', 'max'] as const)(
       expect(response.messages[0]?.metadata).toMatchObject({
         state: 'reservation.completed',
       });
-      expect(harness.leadStore.allLeads()).toEqual([
-        expect.objectContaining({
-          type: 'reservation',
-          channel: channelName,
-          status: 'queued',
-          payload: expect.objectContaining({
-            dateTimeRaw: 'May 1 at 20:00',
-            guestCount: 2,
-            normalizedPhone: '+79991112233',
-          }),
-        }),
-      ]);
+      const [lead] = harness.leadStore.allLeads();
+
+      expect(lead).toBeDefined();
+      expect(lead?.type).toBe('reservation');
+      expect(lead?.channel).toBe(channelName);
+      expect(lead?.status).toBe('queued');
+      expect(isRecord(lead?.payload)).toBe(true);
+
+      if (!isRecord(lead?.payload)) {
+        throw new Error('Expected reservation lead payload to be an object.');
+      }
+
+      expect(lead.payload).toMatchObject({
+        dateTimeRaw: 'May 1 at 20:00',
+        guestCount: 2,
+        normalizedPhone: '+79991112233',
+      });
     });
 
     it('feedback full flow -> lead created', async () => {
