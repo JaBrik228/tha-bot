@@ -30,7 +30,7 @@ describe('StaticContentProvider', () => {
       mediaKey: 'general',
     });
     expect(screen.message.text).toBe(
-      'я бот-менеджер лаунж-бара\nОблако звука\nчем я могу Вам помочь?',
+      'я бот-менеджер\nОблако звука\nчем я могу Вам помочь?',
     );
     expect(openMenuButton).toMatchObject({
       label: '📕 Открыть меню',
@@ -89,7 +89,7 @@ describe('StaticContentProvider', () => {
     expect(screen.id).toBe('about');
     expect(screen.message.kind).toBe('text');
     expect(screen.message.text).toBe(
-      'Облако звука — лаунж-бар, где соединяются авторская кухня,\nпродуманный бар и безупречная работа кальянных мастеров.',
+      'Облако звука — место, где соединяются авторская кухня,\nпродуманный бар и безупречная работа кальянных мастеров.',
     );
     expect(routeButton).toMatchObject({
       label: '🚘 Маршрут',
