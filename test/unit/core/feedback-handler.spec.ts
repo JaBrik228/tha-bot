@@ -15,9 +15,9 @@ describe('FeedbackHandler', () => {
     'feedback.prompt':
       'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
     'feedback.validation.empty':
-      'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+      'Пожалуйста, напишите Ваши предложения или замечания, чтобы я передал их руководству 😉',
     'feedback.success':
-      'Спасибо за Вашу обратную связь, команда The Hook Area уже ознакомливается с ней 🤙',
+      'Спасибо за Вашу обратную связь, команда Облако звука уже ознакомливается с ней 🤙',
     'feedback.cancel.label': 'Отмена',
   };
 
@@ -87,7 +87,7 @@ describe('FeedbackHandler', () => {
       response: {
         messages: [
           {
-            text: 'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+            text: scenarioTexts['feedback.prompt'],
             buttons: [[{ label: 'Отмена' }]],
           },
         ],
@@ -109,7 +109,7 @@ describe('FeedbackHandler', () => {
       response: {
         messages: [
           {
-            text: 'Спасибо за Вашу обратную связь, команда The Hook Area уже ознакомливается с ней 🤙',
+            text: 'Спасибо за Вашу обратную связь, команда Облако звука уже ознакомливается с ней 🤙',
             buttons: mainMenuMessage.buttons,
           },
         ],
@@ -147,7 +147,7 @@ describe('FeedbackHandler', () => {
       response: {
         messages: [
           {
-            text: 'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+            text: scenarioTexts['feedback.validation.empty'],
             buttons: [[{ label: 'Отмена' }]],
           },
         ],

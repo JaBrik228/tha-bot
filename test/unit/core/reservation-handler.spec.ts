@@ -15,13 +15,14 @@ describe('ReservationHandler', () => {
     'reservation.prompt.date_time':
       'На какую дату и время Вы бы хотели забронировать стол?',
     'reservation.validation.date_time':
-      'На какую дату и время Вы бы хотели забронировать стол?',
+      'Пожалуйста, укажите дату и время, на которые хотите забронировать стол.',
     'reservation.prompt.guest_count': 'Сколько человек планирует прийти?',
-    'reservation.validation.guest_count': 'Сколько человек планирует прийти?',
+    'reservation.validation.guest_count':
+      'Пожалуйста, укажите количество гостей цифрой.',
     'reservation.prompt.contact':
       'пришлите пожалуйста контактный номер для связи\nможете также указать Ваше имя',
     'reservation.validation.contact':
-      'пришлите пожалуйста контактный номер для связи\nможете также указать Ваше имя',
+      'Пожалуйста, пришлите контактный номер для связи.\nМожете также указать Ваше имя.',
     'reservation.error.state_lost':
       'Данные бронирования не сохранились. Давайте начнем заново.',
     'reservation.success':
@@ -119,7 +120,7 @@ describe('ReservationHandler', () => {
       response: {
         messages: [
           {
-            text: 'Сколько человек планирует прийти?',
+            text: scenarioTexts['reservation.prompt.guest_count'],
             buttons: [[{ label: 'Отмена' }]],
           },
         ],
@@ -172,7 +173,7 @@ describe('ReservationHandler', () => {
       response: {
         messages: [
           {
-            text: 'Сколько человек планирует прийти?',
+            text: scenarioTexts['reservation.validation.guest_count'],
             buttons: [[{ label: 'Отмена' }]],
           },
         ],
@@ -257,7 +258,7 @@ describe('ReservationHandler', () => {
       response: {
         messages: [
           {
-            text: 'пришлите пожалуйста контактный номер для связи\nможете также указать Ваше имя',
+            text: scenarioTexts['reservation.validation.contact'],
             buttons: [[{ label: 'Отмена' }]],
           },
         ],

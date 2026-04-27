@@ -1,13 +1,11 @@
 export const CONTENT_LINKS = {
-  menuLoungeLunch: 'https://example.com/menu/lounge-lunch',
-  menuLenten: 'https://example.com/menu/lenten',
   menuKitchen: 'https://oblako-zvuka.ru/kitchen',
-  menuBar: 'https://example.com/menu/bar',
+  menuBar: 'https://oblako-zvuka.ru/#rec2195051241',
   menuHookah: 'https://example.com/menu/hookah',
-  route: 'https://maps.yandex.ru/',
-  youtube: 'https://www.youtube.com/',
-  telegram: 'https://t.me/',
-  vk: 'https://vk.com/',
-  website: 'https://example.com/',
+  route:
+    'https://yandex.com/maps/org/cloud_of_sound/213469229339/?ll=37.493667%2C55.792739&z=17.4',
+  website: 'https://oblako-zvuka.ru',
+  reviews:
+    'https://yandex.ru/maps/org/oblako_zvuka/213469229339/reviews/?ll=37.493623%2C55.792954&tab=reviews&z=15',
   loyaltyCardRegistration: 'https://pbc.su/RsvSdD',
 } as const;

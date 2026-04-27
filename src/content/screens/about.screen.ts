@@ -6,7 +6,7 @@ export const ABOUT_SCREEN: ScreenDefinition = {
   id: 'about',
   message: {
     kind: 'text',
-    text: 'THE HOOK AREA — лаунж-бар, где соединяются авторская кухня,\nпродуманный бар и безупречная работа кальянных мастеров.',
+    text: 'Облако звука — лаунж-бар, где соединяются авторская кухня,\nпродуманный бар и безупречная работа кальянных мастеров.',
     buttons: [
       [
         {
@@ -24,30 +24,16 @@ export const ABOUT_SCREEN: ScreenDefinition = {
       ],
       [
         {
-          id: 'about.youtube',
-          label: '🎥 YouTube',
-          kind: 'url',
-          value: CONTENT_LINKS.youtube,
-        },
-        {
-          id: 'about.telegram',
-          label: '🔗 Telegram',
-          kind: 'url',
-          value: CONTENT_LINKS.telegram,
-        },
-      ],
-      [
-        {
-          id: 'about.vk',
-          label: '🔗 Вконтакте',
-          kind: 'url',
-          value: CONTENT_LINKS.vk,
-        },
-        {
           id: 'about.website',
           label: '🔗 Сайт',
           kind: 'url',
           value: CONTENT_LINKS.website,
+        },
+        {
+          id: 'about.reviews',
+          label: '💬 Отзывы',
+          kind: 'url',
+          value: CONTENT_LINKS.reviews,
         },
       ],
       [

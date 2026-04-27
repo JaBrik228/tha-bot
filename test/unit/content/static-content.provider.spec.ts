@@ -1,5 +1,7 @@
 import { NotFoundException } from '@nestjs/common';
 
+import { CONTENT_LINKS } from '@/content/links';
+import { CONTENT_MEDIA } from '@/content/media';
 import { StaticContentProvider } from '@/content/static-content.provider';
 import { UiButton } from '@/core/domain';
 
@@ -28,7 +30,7 @@ describe('StaticContentProvider', () => {
       mediaKey: 'general',
     });
     expect(screen.message.text).toBe(
-      'я бот-менеджер лаунж-бара\nThe Hook Area\nчем я могу Вам помочь?',
+      'я бот-менеджер лаунж-бара\nОблако звука\nчем я могу Вам помочь?',
     );
     expect(openMenuButton).toMatchObject({
       label: '📕 Открыть меню',
@@ -67,7 +69,7 @@ describe('StaticContentProvider', () => {
     expect(registerButton).toMatchObject({
       label: 'Зарегистрировать карту',
       kind: 'url',
-      value: 'https://pbc.su/RsvSdD',
+      value: CONTENT_LINKS.loyaltyCardRegistration,
     });
     expect(backButton).toMatchObject({
       label: '⏪ Назад',
@@ -78,14 +80,36 @@ describe('StaticContentProvider', () => {
 
   it('returns about screen with url buttons and back navigation', async () => {
     const screen = await provider.getScreen('about');
-    const telegramButton = findButton(screen.message.buttons, 'about.telegram');
+    const routeButton = findButton(screen.message.buttons, 'about.route');
+    const interiorsButton = findButton(screen.message.buttons, 'about.interiors');
+    const websiteButton = findButton(screen.message.buttons, 'about.website');
+    const reviewsButton = findButton(screen.message.buttons, 'about.reviews');
     const backButton = findButton(screen.message.buttons, 'about.back');
 
     expect(screen.id).toBe('about');
     expect(screen.message.kind).toBe('text');
-    expect(telegramButton).toMatchObject({
-      label: '🔗 Telegram',
+    expect(screen.message.text).toBe(
+      'Облако звука — лаунж-бар, где соединяются авторская кухня,\nпродуманный бар и безупречная работа кальянных мастеров.',
+    );
+    expect(routeButton).toMatchObject({
+      label: '🚘 Маршрут',
       kind: 'url',
+      value: CONTENT_LINKS.route,
+    });
+    expect(interiorsButton).toMatchObject({
+      label: '🏙 Интерьеры',
+      kind: 'url',
+      value: CONTENT_MEDIA.interiorsGalleryUrl,
+    });
+    expect(websiteButton).toMatchObject({
+      label: '🔗 Сайт',
+      kind: 'url',
+      value: CONTENT_LINKS.website,
+    });
+    expect(reviewsButton).toMatchObject({
+      label: '💬 Отзывы',
+      kind: 'url',
+      value: CONTENT_LINKS.reviews,
     });
     expect(backButton).toMatchObject({
       label: '⏪ Назад',
@@ -96,9 +120,14 @@ describe('StaticContentProvider', () => {
 
   it('returns menu catalog screen with url links and back navigation', async () => {
     const screen = await provider.getScreen('menu_catalog');
-    const lunchButton = findButton(
+    const kitchenButton = findButton(
       screen.message.buttons,
-      'menu_catalog.lounge_lunch',
+      'menu_catalog.kitchen',
+    );
+    const barButton = findButton(screen.message.buttons, 'menu_catalog.bar');
+    const hookahButton = findButton(
+      screen.message.buttons,
+      'menu_catalog.hookah',
     );
     const backButton = findButton(screen.message.buttons, 'menu_catalog.back');
 
@@ -108,9 +137,21 @@ describe('StaticContentProvider', () => {
       kind: 'photo',
       mediaKey: 'menu',
     });
-    expect(lunchButton).toMatchObject({
-      label: '🥘 Лаунж-ланч',
+    expect(screen.message.text).toBe('Меню');
+    expect(kitchenButton).toMatchObject({
+      label: '🍔 Кухня',
       kind: 'url',
+      value: CONTENT_LINKS.menuKitchen,
+    });
+    expect(barButton).toMatchObject({
+      label: '🍸 Бар',
+      kind: 'url',
+      value: CONTENT_LINKS.menuBar,
+    });
+    expect(hookahButton).toMatchObject({
+      label: '💨 Кальяны',
+      kind: 'url',
+      value: CONTENT_LINKS.menuHookah,
     });
     expect(backButton).toMatchObject({
       label: '⏪ Назад',

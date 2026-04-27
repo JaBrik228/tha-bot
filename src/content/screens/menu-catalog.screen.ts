@@ -14,20 +14,6 @@ export const MENU_CATALOG_SCREEN: ScreenDefinition = {
     buttons: [
       [
         {
-          id: 'menu_catalog.lounge_lunch',
-          label: '🥘 Лаунж-ланч',
-          kind: 'url',
-          value: CONTENT_LINKS.menuLoungeLunch,
-        },
-        {
-          id: 'menu_catalog.lenten_menu',
-          label: '🥦 Постное меню',
-          kind: 'url',
-          value: CONTENT_LINKS.menuLenten,
-        },
-      ],
-      [
-        {
           id: 'menu_catalog.kitchen',
           label: '🍔 Кухня',
           kind: 'url',

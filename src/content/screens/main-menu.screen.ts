@@ -5,7 +5,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
   id: 'main_menu',
   message: {
     kind: 'text',
-    text: 'я бот-менеджер лаунж-бара\nThe Hook Area\nчем я могу Вам помочь?',
+    text: 'я бот-менеджер лаунж-бара\nОблако звука\nчем я могу Вам помочь?',
     media: {
       kind: 'photo',
       mediaKey: CONTENT_MEDIA.mainMenuImageKey,
