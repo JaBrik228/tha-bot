@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import { isRecord } from '@/common/type-guards';
+import { CONTENT_MEDIA } from '@/content/media';
 import {
   ContentProvider,
   CONTENT_PROVIDER,
@@ -211,6 +212,10 @@ export class ReservationHandler implements ScenarioHandler {
           {
             kind: 'text',
             text: await this.contentProvider.getText({ key: 'reservation.success' }),
+            media: {
+              kind: 'photo',
+              mediaKey: CONTENT_MEDIA.reservationSuccessImageKey,
+            },
             buttons: mainMenu.message.buttons,
             metadata: {
               state: RESERVATION_STATES.completed,

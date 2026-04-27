@@ -49,7 +49,46 @@ describe('core domain type guards', () => {
     expect(isUiMessage({ kind: 'text', text: 'Choose', buttons: [[button]] })).toBe(
       true,
     );
+    expect(
+      isUiMessage({
+        kind: 'text',
+        text: 'Photo caption',
+        media: {
+          kind: 'photo',
+          mediaKey: 'main-menu-photo',
+        },
+      }),
+    ).toBe(true);
     expect(isUiMessage({ kind: 'image', text: 'Choose' })).toBe(false);
+    expect(
+      isUiMessage({
+        kind: 'text',
+        text: 'Photo caption',
+        media: {
+          kind: 'video',
+          mediaKey: 'main-menu-photo',
+        },
+      }),
+    ).toBe(false);
+    expect(
+      isUiMessage({
+        kind: 'text',
+        text: 'Photo caption',
+        media: {
+          kind: 'photo',
+          mediaKey: '   ',
+        },
+      }),
+    ).toBe(false);
+    expect(
+      isUiMessage({
+        kind: 'text',
+        text: 'Photo caption',
+        media: {
+          mediaKey: 'main-menu-photo',
+        },
+      }),
+    ).toBe(false);
   });
 
   it('recognizes normalized bot responses', () => {

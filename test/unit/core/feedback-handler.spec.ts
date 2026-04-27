@@ -12,10 +12,13 @@ import {
 
 describe('FeedbackHandler', () => {
   const scenarioTexts: Record<string, string> = {
-    'feedback.prompt': 'Write your feedback in one message.',
-    'feedback.validation.empty': 'Feedback text must not be empty.',
-    'feedback.success': 'Feedback received. Thank you.',
-    'feedback.cancel.label': 'Cancel',
+    'feedback.prompt':
+      'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+    'feedback.validation.empty':
+      'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+    'feedback.success':
+      'Спасибо за Вашу обратную связь, команда The Hook Area уже ознакомливается с ней 🤙',
+    'feedback.cancel.label': 'Отмена',
   };
 
   const mainMenuMessage = {
@@ -25,7 +28,7 @@ describe('FeedbackHandler', () => {
       [
         {
           id: 'main.feedback',
-          label: 'Feedback',
+          label: '📝 Обратная связь',
           kind: 'callback' as const,
           value: FEEDBACK_ACTIONS.start,
         },
@@ -84,8 +87,8 @@ describe('FeedbackHandler', () => {
       response: {
         messages: [
           {
-            text: 'Write your feedback in one message.',
-            buttons: [[{ label: 'Cancel' }]],
+            text: 'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+            buttons: [[{ label: 'Отмена' }]],
           },
         ],
       },
@@ -106,7 +109,7 @@ describe('FeedbackHandler', () => {
       response: {
         messages: [
           {
-            text: 'Feedback received. Thank you.',
+            text: 'Спасибо за Вашу обратную связь, команда The Hook Area уже ознакомливается с ней 🤙',
             buttons: mainMenuMessage.buttons,
           },
         ],
@@ -144,8 +147,8 @@ describe('FeedbackHandler', () => {
       response: {
         messages: [
           {
-            text: 'Feedback text must not be empty.',
-            buttons: [[{ label: 'Cancel' }]],
+            text: 'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+            buttons: [[{ label: 'Отмена' }]],
           },
         ],
       },

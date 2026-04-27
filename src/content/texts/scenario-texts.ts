@@ -1,23 +1,24 @@
 export const SCENARIO_TEXTS = {
-  'feedback.prompt': 'Write your feedback in one message.',
-  'feedback.validation.empty': 'Feedback text must not be empty.',
-  'feedback.success': 'Feedback received. Thank you.',
-  'feedback.cancel.label': 'Cancel',
-  'promo.prompt': 'Enter your promo code.',
-  'promo.validation.empty': 'Promo code must not be empty.',
-  'promo.success': 'Promo code received. We will apply it if valid.',
-  'promo.cancel.label': 'Cancel',
+  'feedback.prompt':
+    'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+  'feedback.validation.empty':
+    'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+  'feedback.success':
+    'Спасибо за Вашу обратную связь, команда The Hook Area уже ознакомливается с ней 🤙',
+  'feedback.cancel.label': 'Отмена',
   'reservation.prompt.date_time':
-    'When should we reserve the table? Send date and time.',
-  'reservation.validation.date_time': 'Send date and time as text.',
-  'reservation.prompt.guest_count': 'How many guests?',
-  'reservation.validation.guest_count':
-    'Send a positive whole number of guests.',
-  'reservation.prompt.contact': 'Send a contact phone or name.',
-  'reservation.validation.contact': 'Send a non-empty contact.',
+    'На какую дату и время Вы бы хотели забронировать стол?',
+  'reservation.validation.date_time':
+    'На какую дату и время Вы бы хотели забронировать стол?',
+  'reservation.prompt.guest_count': 'Сколько человек планирует прийти?',
+  'reservation.validation.guest_count': 'Сколько человек планирует прийти?',
+  'reservation.prompt.contact':
+    'пришлите пожалуйста контактный номер для связи\nможете также указать Ваше имя',
+  'reservation.validation.contact':
+    'пришлите пожалуйста контактный номер для связи\nможете также указать Ваше имя',
   'reservation.error.state_lost':
-    'Reservation details were lost. Let us start again.',
+    'Данные бронирования не сохранились. Давайте начнем заново.',
   'reservation.success':
-    'Reservation request is created. We will contact you soon.',
-  'reservation.cancel.label': 'Cancel',
+    '✅ мы получили уведомление о броне.\nНаш менеджер свяжется с Вами в ближайшее время. ждём Вас',
+  'reservation.cancel.label': 'Отмена',
 } as const;

@@ -21,14 +21,13 @@ import { ScenarioRegistry } from '@/core/flow/scenario-registry.service';
 import {
   FeedbackLeadFactory,
   LeadsService,
-  PromoLeadFactory,
   ReservationLeadFactory,
 } from '@/core/leads';
 import { AboutHandler } from '@/core/scenarios/about.handler';
 import { FeedbackHandler } from '@/core/scenarios/feedback.handler';
+import { LoyaltyCardHandler } from '@/core/scenarios/loyalty-card.handler';
 import { MainMenuHandler } from '@/core/scenarios/main-menu.handler';
 import { MenuCatalogHandler } from '@/core/scenarios/menu-catalog.handler';
-import { PromoHandler } from '@/core/scenarios/promo.handler';
 import { ReservationHandler } from '@/core/scenarios/reservation.handler';
 
 type ProcessedStatus = 'received' | 'processed' | 'failed';
@@ -254,13 +253,13 @@ export function createFlowTestHarness(): FlowTestHarness {
     new MainMenuHandler(contentProvider),
     new MenuCatalogHandler(contentProvider),
     new AboutHandler(contentProvider),
+    new LoyaltyCardHandler(contentProvider),
     new ReservationHandler(
       contentProvider,
       leadsService,
       new ReservationLeadFactory(),
     ),
     new FeedbackHandler(contentProvider, leadsService, new FeedbackLeadFactory()),
-    new PromoHandler(contentProvider, leadsService, new PromoLeadFactory()),
   ];
   const conversationService = new ConversationService(conversationStore);
   const idempotencyService = new IdempotencyService(processedUpdateStore);

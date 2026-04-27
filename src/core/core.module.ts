@@ -13,14 +13,13 @@ import {
 import {
   FeedbackLeadFactory,
   LeadsService,
-  PromoLeadFactory,
   ReservationLeadFactory,
 } from './leads';
 import { AboutHandler } from './scenarios/about.handler';
 import { FeedbackHandler } from './scenarios/feedback.handler';
+import { LoyaltyCardHandler } from './scenarios/loyalty-card.handler';
 import { MainMenuHandler } from './scenarios/main-menu.handler';
 import { MenuCatalogHandler } from './scenarios/menu-catalog.handler';
-import { PromoHandler } from './scenarios/promo.handler';
 import { ReservationHandler } from './scenarios/reservation.handler';
 
 const scenarioHandlersProvider = {
@@ -29,24 +28,24 @@ const scenarioHandlersProvider = {
     mainMenuHandler: MainMenuHandler,
     menuCatalogHandler: MenuCatalogHandler,
     aboutHandler: AboutHandler,
+    loyaltyCardHandler: LoyaltyCardHandler,
     reservationHandler: ReservationHandler,
     feedbackHandler: FeedbackHandler,
-    promoHandler: PromoHandler,
   ): readonly ScenarioHandler[] => [
     mainMenuHandler,
     menuCatalogHandler,
     aboutHandler,
+    loyaltyCardHandler,
     reservationHandler,
     feedbackHandler,
-    promoHandler,
   ],
   inject: [
     MainMenuHandler,
     MenuCatalogHandler,
     AboutHandler,
+    LoyaltyCardHandler,
     ReservationHandler,
     FeedbackHandler,
-    PromoHandler,
   ],
 };
 
@@ -55,12 +54,11 @@ const scenarioHandlersProvider = {
     MainMenuHandler,
     MenuCatalogHandler,
     AboutHandler,
+    LoyaltyCardHandler,
     ReservationHandler,
     FeedbackHandler,
-    PromoHandler,
     FeedbackLeadFactory,
     LeadsService,
-    PromoLeadFactory,
     ReservationLeadFactory,
     scenarioHandlersProvider,
     ScenarioRegistry,

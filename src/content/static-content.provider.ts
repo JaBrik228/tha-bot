@@ -3,6 +3,7 @@ import { Injectable, NotFoundException } from '@nestjs/common';
 import { ContentLookup, ContentProvider } from '@/core/domain/ports/content-provider';
 
 import { ABOUT_SCREEN } from './screens/about.screen';
+import { LOYALTY_CARD_SCREEN } from './screens/loyalty-card.screen';
 import { MAIN_MENU_SCREEN } from './screens/main-menu.screen';
 import { MENU_CATALOG_SCREEN } from './screens/menu-catalog.screen';
 import { ScreenDefinition } from './screen-definition';
@@ -12,6 +13,7 @@ const SCREENS: Record<string, ScreenDefinition> = {
   [MAIN_MENU_SCREEN.id]: MAIN_MENU_SCREEN,
   [MENU_CATALOG_SCREEN.id]: MENU_CATALOG_SCREEN,
   [ABOUT_SCREEN.id]: ABOUT_SCREEN,
+  [LOYALTY_CARD_SCREEN.id]: LOYALTY_CARD_SCREEN,
 };
 
 @Injectable()

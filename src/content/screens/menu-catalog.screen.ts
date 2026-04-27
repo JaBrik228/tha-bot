@@ -1,22 +1,27 @@
 import { CONTENT_LINKS } from '../links';
+import { CONTENT_MEDIA } from '../media';
 import { ScreenDefinition } from '../screen-definition';
 
 export const MENU_CATALOG_SCREEN: ScreenDefinition = {
   id: 'menu_catalog',
   message: {
     kind: 'text',
-    text: 'Выберите раздел меню.',
+    text: 'Меню',
+    media: {
+      kind: 'photo',
+      mediaKey: CONTENT_MEDIA.menuCatalogImageKey,
+    },
     buttons: [
       [
         {
           id: 'menu_catalog.lounge_lunch',
-          label: 'Лаунж-ланч',
+          label: '🥘 Лаунж-ланч',
           kind: 'url',
           value: CONTENT_LINKS.menuLoungeLunch,
         },
         {
           id: 'menu_catalog.lenten_menu',
-          label: 'Постное меню',
+          label: '🥦 Постное меню',
           kind: 'url',
           value: CONTENT_LINKS.menuLenten,
         },
@@ -24,13 +29,15 @@ export const MENU_CATALOG_SCREEN: ScreenDefinition = {
       [
         {
           id: 'menu_catalog.kitchen',
-          label: 'Кухня',
+          label: '🍔 Кухня',
           kind: 'url',
           value: CONTENT_LINKS.menuKitchen,
         },
+      ],
+      [
         {
           id: 'menu_catalog.bar',
-          label: 'Бар',
+          label: '🍸 Бар',
           kind: 'url',
           value: CONTENT_LINKS.menuBar,
         },
@@ -38,7 +45,7 @@ export const MENU_CATALOG_SCREEN: ScreenDefinition = {
       [
         {
           id: 'menu_catalog.hookah',
-          label: 'Кальяны',
+          label: '💨 Кальяны',
           kind: 'url',
           value: CONTENT_LINKS.menuHookah,
         },
@@ -46,7 +53,7 @@ export const MENU_CATALOG_SCREEN: ScreenDefinition = {
       [
         {
           id: 'menu_catalog.back',
-          label: 'Назад',
+          label: '⏪ Назад',
           kind: 'callback',
           value: 'BACK_TO_MAIN',
         },

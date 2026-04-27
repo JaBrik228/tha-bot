@@ -1,16 +1,20 @@
+import { CONTENT_MEDIA } from '../media';
 import { ScreenDefinition } from '../screen-definition';
 
 export const MAIN_MENU_SCREEN: ScreenDefinition = {
   id: 'main_menu',
   message: {
     kind: 'text',
-    text: `я бот-менеджер лаунж-бара \nThe Hook Area \nчем я могу Вам помочь?
-    `,
+    text: 'я бот-менеджер лаунж-бара\nThe Hook Area\nчем я могу Вам помочь?',
+    media: {
+      kind: 'photo',
+      mediaKey: CONTENT_MEDIA.mainMenuImageKey,
+    },
     buttons: [
       [
         {
           id: 'main_menu.open_menu',
-          label: 'Открыть меню',
+          label: '📕 Открыть меню',
           kind: 'callback',
           value: 'OPEN_MENU',
         },
@@ -18,7 +22,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
       [
         {
           id: 'main_menu.book_table',
-          label: 'Забронировать стол',
+          label: '🖊 Забронировать стол',
           kind: 'callback',
           value: 'START_RESERVATION',
         },
@@ -26,7 +30,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
       [
         {
           id: 'main_menu.about',
-          label: 'О нас',
+          label: '🔎 О нас',
           kind: 'callback',
           value: 'OPEN_ABOUT',
         },
@@ -34,17 +38,17 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
       [
         {
           id: 'main_menu.feedback',
-          label: 'Обратная связь',
+          label: '📝 Обратная связь',
           kind: 'callback',
           value: 'START_FEEDBACK',
         },
       ],
       [
         {
-          id: 'main_menu.promo_code',
-          label: 'Ввести промокод',
+          id: 'main_menu.loyalty_card',
+          label: '🎁 Карта лояльности',
           kind: 'callback',
-          value: 'START_PROMO',
+          value: 'OPEN_LOYALTY_CARD',
         },
       ],
     ],

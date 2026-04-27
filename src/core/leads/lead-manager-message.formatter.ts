@@ -9,7 +9,7 @@ const LEAD_TITLES: Record<LeadType, string> = {
 export function formatLeadForManagers(lead: Lead): string {
   const title = LEAD_TITLES[lead.type ?? 'reservation'];
   const lines = [
-    `Новый ${title.toLowerCase()} лид`,
+    `New ${title.toLowerCase()} lead`,
     '',
     'Lead',
     `ID: ${lead.id}`,

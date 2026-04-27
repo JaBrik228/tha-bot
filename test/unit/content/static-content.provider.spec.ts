@@ -16,25 +16,63 @@ describe('StaticContentProvider', () => {
       screen.message.buttons,
       'main_menu.feedback',
     );
-    const promoButton = findButton(
+    const loyaltyButton = findButton(
       screen.message.buttons,
-      'main_menu.promo_code',
+      'main_menu.loyalty_card',
     );
 
     expect(screen.id).toBe('main_menu');
     expect(screen.message.kind).toBe('text');
-    expect(screen.message.text).toEqual(expect.any(String));
+    expect(screen.message.media).toEqual({
+      kind: 'photo',
+      mediaKey: 'general',
+    });
+    expect(screen.message.text).toBe(
+      'я бот-менеджер лаунж-бара\nThe Hook Area\nчем я могу Вам помочь?',
+    );
     expect(openMenuButton).toMatchObject({
+      label: '📕 Открыть меню',
       kind: 'callback',
       value: 'OPEN_MENU',
     });
     expect(feedbackButton).toMatchObject({
+      label: '📝 Обратная связь',
       kind: 'callback',
       value: 'START_FEEDBACK',
     });
-    expect(promoButton).toMatchObject({
+    expect(loyaltyButton).toMatchObject({
+      label: '🎁 Карта лояльности',
       kind: 'callback',
-      value: 'START_PROMO',
+      value: 'OPEN_LOYALTY_CARD',
+    });
+  });
+
+  it('returns loyalty card screen with registration and back navigation', async () => {
+    const screen = await provider.getScreen('loyalty_card');
+    const registerButton = findButton(
+      screen.message.buttons,
+      'loyalty_card.register',
+    );
+    const backButton = findButton(screen.message.buttons, 'loyalty_card.back');
+
+    expect(screen.id).toBe('loyalty_card');
+    expect(screen.message.kind).toBe('text');
+    expect(screen.message.media).toEqual({
+      kind: 'photo',
+      mediaKey: 'loyalty-card',
+    });
+    expect(screen.message.text).toBe(
+      '🎁 Карта лояльности\n\nПолучайте бонусы и приятные привилегии при каждом посещении.\n\nОтсканируйте QR-код или зарегистрируйтесь по кнопке ниже 👇',
+    );
+    expect(registerButton).toMatchObject({
+      label: 'Зарегистрировать карту',
+      kind: 'url',
+      value: 'https://pbc.su/RsvSdD',
+    });
+    expect(backButton).toMatchObject({
+      label: '⏪ Назад',
+      kind: 'callback',
+      value: 'BACK_TO_MAIN',
     });
   });
 
@@ -46,10 +84,11 @@ describe('StaticContentProvider', () => {
     expect(screen.id).toBe('about');
     expect(screen.message.kind).toBe('text');
     expect(telegramButton).toMatchObject({
-      label: 'Telegram',
+      label: '🔗 Telegram',
       kind: 'url',
     });
     expect(backButton).toMatchObject({
+      label: '⏪ Назад',
       kind: 'callback',
       value: 'BACK_TO_MAIN',
     });
@@ -65,10 +104,16 @@ describe('StaticContentProvider', () => {
 
     expect(screen.id).toBe('menu_catalog');
     expect(screen.message.kind).toBe('text');
+    expect(screen.message.media).toEqual({
+      kind: 'photo',
+      mediaKey: 'menu',
+    });
     expect(lunchButton).toMatchObject({
+      label: '🥘 Лаунж-ланч',
       kind: 'url',
     });
     expect(backButton).toMatchObject({
+      label: '⏪ Назад',
       kind: 'callback',
       value: 'BACK_TO_MAIN',
     });
@@ -82,10 +127,10 @@ describe('StaticContentProvider', () => {
 
   it('returns scenario text entries by key', async () => {
     await expect(provider.getText({ key: 'feedback.prompt' })).resolves.toBe(
-      'Write your feedback in one message.',
+      'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
     );
-    await expect(provider.getText({ key: 'promo.success' })).resolves.toBe(
-      'Promo code received. We will apply it if valid.',
+    await expect(provider.getText({ key: 'reservation.cancel.label' })).resolves.toBe(
+      'Отмена',
     );
   });
 });

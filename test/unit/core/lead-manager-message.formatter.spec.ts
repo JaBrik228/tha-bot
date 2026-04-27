@@ -25,9 +25,7 @@ describe('formatLeadForManagers', () => {
       },
     });
 
-    expect(message).toContain(
-      '\u041d\u043e\u0432\u044b\u0439 reservation \u043b\u0438\u0434',
-    );
+    expect(message).toContain('New reservation lead');
     expect(message).toContain('Lead');
     expect(message).toContain('Channel: TELEGRAM');
     expect(message).toContain('Username: @guest_user');
@@ -45,9 +43,7 @@ describe('formatLeadForManagers', () => {
       },
     });
 
-    expect(message).toContain(
-      '\u041d\u043e\u0432\u044b\u0439 feedback \u043b\u0438\u0434',
-    );
+    expect(message).toContain('New feedback lead');
     expect(message).toContain('Message: Loved the lunch menu');
     expect(message).toContain('Username: ');
   });
@@ -62,9 +58,7 @@ describe('formatLeadForManagers', () => {
       },
     });
 
-    expect(message).toContain(
-      '\u041d\u043e\u0432\u044b\u0439 promo \u043b\u0438\u0434',
-    );
+    expect(message).toContain('New promo lead');
     expect(message).toContain('Code: SPRING20');
     expect(message).toContain('Original input: spring20');
   });

@@ -14,6 +14,7 @@ import {
 export const NAVIGATION_ACTIONS = {
   openMenu: 'OPEN_MENU',
   openAbout: 'OPEN_ABOUT',
+  openLoyaltyCard: 'OPEN_LOYALTY_CARD',
   backToMain: 'BACK_TO_MAIN',
 } as const;
 

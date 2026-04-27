@@ -89,27 +89,24 @@ describe.each(['telegram', 'max'] as const)(
       ]);
     });
 
-    it('promo full flow -> lead created', async () => {
+    it('loyalty card screen -> back', async () => {
       const harness = createFlowTestHarness();
       const channel = new FakeChannelClient(harness.flowEngine, channelName);
 
-      await channel.press('START_PROMO');
-      const response = await channel.sendText(' spring-2026 ');
+      const loyaltyResponse = await channel.press('OPEN_LOYALTY_CARD');
+      const backResponse = await channel.press('BACK_TO_MAIN');
 
-      expect(response.messages[0]?.metadata).toMatchObject({
-        state: 'promo.completed',
+      expect(loyaltyResponse.messages[0]?.metadata).toMatchObject({
+        screenId: 'loyalty_card',
       });
-      expect(harness.leadStore.allLeads()).toEqual([
-        expect.objectContaining({
-          type: 'promo',
-          channel: channelName,
-          status: 'queued',
-          payload: {
-            promoCode: 'SPRING-2026',
-            originalPromoCode: 'spring-2026',
-          },
-        }),
-      ]);
+      expect(
+        findButton(loyaltyResponse.messages[0]?.buttons, 'https://pbc.su/RsvSdD'),
+      ).toBeDefined();
+      expect(findButton(loyaltyResponse.messages[0]?.buttons, 'BACK_TO_MAIN')).toBeDefined();
+      expect(backResponse.messages[0]?.metadata).toMatchObject({
+        screenId: 'main_menu',
+      });
+      expect(harness.leadStore.allLeads()).toEqual([]);
     });
   },
 );
