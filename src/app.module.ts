@@ -16,6 +16,15 @@ import { RedisModule } from './infra/redis/redis.module';
     LoggerModule.forRoot({
       pinoHttp: {
         level: process.env.LOG_LEVEL ?? 'info',
+        redact: {
+          paths: [
+            'req.headers.authorization',
+            'req.headers.cookie',
+            'req.headers.x-max-bot-api-secret',
+            'req.headers.x-telegram-bot-api-secret-token',
+          ],
+          censor: '[redacted]',
+        },
         transport:
           process.env.NODE_ENV === 'production'
             ? undefined

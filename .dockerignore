@@ -1,0 +1,11 @@
+.git
+.server
+.env
+.env.*
+dist
+node_modules
+coverage
+npm-debug.log*
+pnpm-debug.log*
+yarn-debug.log*
+yarn-error.log*

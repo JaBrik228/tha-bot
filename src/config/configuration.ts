@@ -4,6 +4,7 @@ export interface AppConfig {
     host: string;
     port: number;
     corsOrigin: string;
+    publicBaseUrl: string;
   };
   database: {
     url: string;
@@ -20,9 +21,12 @@ export interface AppConfig {
   };
   telegram: {
     botToken: string;
+    webhookSecret: string;
+    updatesMode: 'webhook' | 'polling';
   };
   max: {
     botToken: string;
+    webhookSecret: string;
   };
 }
 
@@ -32,6 +36,7 @@ export default (): AppConfig => ({
     host: process.env.HOST ?? '0.0.0.0',
     port: Number(process.env.PORT ?? 3000),
     corsOrigin: process.env.CORS_ORIGIN ?? '',
+    publicBaseUrl: process.env.PUBLIC_BASE_URL ?? 'https://thehookarea.fvds.ru',
   },
   database: {
     url: process.env.DATABASE_URL ?? '',
@@ -48,8 +53,12 @@ export default (): AppConfig => ({
   },
   telegram: {
     botToken: process.env.TELEGRAM_BOT_TOKEN ?? '',
+    webhookSecret: process.env.TELEGRAM_WEBHOOK_SECRET ?? '',
+    updatesMode:
+      (process.env.TELEGRAM_UPDATES_MODE as 'webhook' | 'polling') ?? 'webhook',
   },
   max: {
     botToken: process.env.MAX_BOT_TOKEN ?? '',
+    webhookSecret: process.env.MAX_WEBHOOK_SECRET ?? '',
   },
 });
