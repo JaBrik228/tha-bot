@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 
+import { MaxLeadSink } from '@/channels/max/max-lead.sink';
 import { LeadSink } from '@/core/domain';
 import { TelegramLeadSink } from '@/channels/telegram/telegram-lead.sink';
 
@@ -11,12 +12,13 @@ export class LeadSinkRegistry {
   private readonly sinks: ReadonlyMap<string, LeadSink>;
 
   constructor(
+    maxLeadSink: MaxLeadSink,
     noopLeadSink: NoopLeadSink,
     telegramLeadSink: TelegramLeadSink,
     webhookLeadSink: WebhookLeadSink,
   ) {
     this.sinks = new Map(
-      [noopLeadSink, telegramLeadSink, webhookLeadSink].map((sink) => [
+      [maxLeadSink, noopLeadSink, telegramLeadSink, webhookLeadSink].map((sink) => [
         sink.kind,
         sink,
       ]),

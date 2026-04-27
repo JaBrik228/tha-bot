@@ -3,28 +3,18 @@ import { ConfigService } from '@nestjs/config';
 import { Bot } from 'grammy';
 import type { Message, Update } from 'grammy/types';
 
-import {
-  BotResponse,
-  ChannelAdapter,
-  DeliveryResult,
-  IncomingEvent,
-  ScenarioContext,
-} from '@/core/domain';
+import { BotResponse, IncomingEvent, ScenarioContext } from '@/core/domain';
 import { AppConfig } from '@/config/configuration';
 
+import { DeliveringChannelAdapter } from '../delivering-channel-adapter';
 import { TelegramMapper } from './telegram.mapper';
-import {
-  TelegramOutboundMessage,
-  TelegramRenderer,
-} from './telegram.renderer';
+import { TelegramOutboundMessage, TelegramRenderer } from './telegram.renderer';
 
 @Injectable()
-export class TelegramAdapter
-  implements ChannelAdapter<Update, TelegramOutboundMessage>
-{
-  readonly channel = 'telegram' as const;
-
-  private readonly logger = new Logger(TelegramAdapter.name);
+export class TelegramAdapter extends DeliveringChannelAdapter<
+  Update,
+  TelegramOutboundMessage
+> {
   private readonly bot: Bot | null;
 
   constructor(
@@ -32,6 +22,17 @@ export class TelegramAdapter
     private readonly mapper: TelegramMapper,
     private readonly renderer: TelegramRenderer,
   ) {
+    super(
+      new Logger(TelegramAdapter.name),
+      'telegram',
+      {
+        code: 'telegram_bot_token_missing',
+        message: 'TELEGRAM_BOT_TOKEN is not configured.',
+      },
+      'telegram_send_failed',
+      'Telegram send failed.',
+    );
+
     const token = configService.get('telegram.botToken', { infer: true });
     this.bot = token ? new Bot(token) : null;
   }
@@ -47,34 +48,6 @@ export class TelegramAdapter
     return this.renderer.render(response, context);
   }
 
-  async deliver(
-    response: BotResponse,
-    context: ScenarioContext,
-  ): Promise<DeliveryResult[]> {
-    const renderedMessages = await this.render(response, context);
-
-    if (renderedMessages.length === 0) {
-      return [];
-    }
-
-    if (!this.bot) {
-      return renderedMessages.map((message) =>
-        this.failedResult(message.chatId, context, {
-          code: 'telegram_bot_token_missing',
-          message: 'TELEGRAM_BOT_TOKEN is not configured.',
-        }),
-      );
-    }
-
-    const results: DeliveryResult[] = [];
-
-    for (const message of renderedMessages) {
-      results.push(await this.deliverMessage(message, context));
-    }
-
-    return results;
-  }
-
   async answerCallback(event: IncomingEvent): Promise<void> {
     const callbackQueryId = event.payload?.callbackQueryId;
 
@@ -82,39 +55,29 @@ export class TelegramAdapter
       return;
     }
 
-    await this.bot.api.answerCallbackQuery(callbackQueryId);
+    try {
+      await this.bot.api.answerCallbackQuery(callbackQueryId);
+    } catch (error) {
+      this.logger.warn(
+        `Telegram callback acknowledgement failed for ${callbackQueryId}: ${getErrorMessage(error)}`,
+      );
+    }
   }
 
-  private async deliverMessage(
+  protected canDeliver(): boolean {
+    return this.bot !== null;
+  }
+
+  protected async sendOutboundMessage(
     message: TelegramOutboundMessage,
-    context: ScenarioContext,
-  ): Promise<DeliveryResult> {
+  ): Promise<string[]> {
     if (!this.bot) {
-      return this.failedResult(message.chatId, context, {
-        code: 'telegram_bot_token_missing',
-        message: 'TELEGRAM_BOT_TOKEN is not configured.',
-      });
+      throw new Error('Telegram bot is not configured.');
     }
 
-    try {
-      const sentMessage = await this.send(message);
+    const sentMessage = await this.send(message);
 
-      return {
-        channel: this.channel,
-        chatId: message.chatId,
-        status: 'sent',
-        messageIds: [String(sentMessage.message_id)],
-        deliveredAt: new Date(),
-        correlationId: context.correlationId,
-      };
-    } catch (error) {
-      this.logger.error(error);
-
-      return this.failedResult(message.chatId, context, {
-        code: 'telegram_send_failed',
-        message: error instanceof Error ? error.message : 'Telegram send failed.',
-      });
-    }
+    return [String(sentMessage.message_id)];
   }
 
   private async send(message: TelegramOutboundMessage): Promise<Message> {
@@ -149,20 +112,8 @@ export class TelegramAdapter
       ...message.options,
     });
   }
+}
 
-  private failedResult(
-    chatId: string,
-    context: ScenarioContext,
-    error: DeliveryResult['error'],
-  ): DeliveryResult {
-    return {
-      channel: this.channel,
-      chatId,
-      status: 'failed',
-      messageIds: [],
-      error,
-      deliveredAt: new Date(),
-      correlationId: context.correlationId,
-    };
-  }
+function getErrorMessage(error: unknown): string {
+  return error instanceof Error ? error.message : 'Unknown Telegram API error';
 }

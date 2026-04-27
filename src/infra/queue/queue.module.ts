@@ -2,6 +2,7 @@ import { BullModule } from '@nestjs/bullmq';
 import { Global, Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
+import { MaxLeadSink } from '@/channels/max/max-lead.sink';
 import { TelegramLeadSink } from '@/channels/telegram/telegram-lead.sink';
 import { LEAD_DELIVERY_QUEUE } from '@/core/domain';
 import { AppConfig } from '../../config/configuration';
@@ -47,6 +48,7 @@ import { WebhookLeadSink } from './webhook-lead-sink';
     LeadDeliveryJob,
     LeadDispatcherService,
     LeadSinkRegistry,
+    MaxLeadSink,
     NoopLeadSink,
     TelegramLeadSink,
     WebhookLeadSink,

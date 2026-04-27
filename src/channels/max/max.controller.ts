@@ -1,60 +1,69 @@
-import { Body, Controller, HttpCode, Post } from '@nestjs/common';
+import { Body, Controller, Headers, HttpCode, Post } from '@nestjs/common';
+import { ConfigService } from '@nestjs/config';
 import type { Update } from '@maxhub/max-bot-api/types';
 
-import { DeliveryResult, IncomingEvent, ScenarioContext } from '@/core/domain';
-import { FlowEngineService } from '@/core/flow';
+import { AppConfig } from '@/config/configuration';
+import { BotResponse, IncomingEvent } from '@/core/domain';
 
+import { IncomingUpdateProcessor } from '../incoming-update.processor';
+import { assertWebhookSecret } from '../webhook-secret';
 import { MaxAdapter } from './max.adapter';
+import { MAX_GET_MY_ID_ACTION } from './max.constants';
 
 @Controller('max')
 export class MaxController {
   constructor(
     private readonly maxAdapter: MaxAdapter,
-    private readonly flowEngine: FlowEngineService,
+    private readonly incomingUpdateProcessor: IncomingUpdateProcessor,
+    private readonly configService: ConfigService<AppConfig, true>,
   ) {}
 
   @Post('webhook')
   @HttpCode(200)
-  async handleWebhook(@Body() update: Update): Promise<{ ok: true }> {
-    const events = await this.maxAdapter.normalize(update);
+  async handleWebhook(
+    @Body() update: Update,
+    @Headers('x-max-bot-api-secret') webhookSecret?: string,
+  ): Promise<{ ok: true }> {
+    this.assertWebhookSecret(webhookSecret);
 
-    for (const event of events) {
-      await this.acknowledgeIfNeeded(event);
-      await this.flowEngine.handle(event, async (response) => {
-        const results = await this.maxAdapter.deliver(
-          response,
-          this.toContext(event),
-        );
-
-        this.assertDeliverySucceeded(results);
-      });
-    }
+    await this.incomingUpdateProcessor.processUpdate(update, this.maxAdapter, {
+      deliveryFailureMessage: 'MAX response delivery failed.',
+      interceptEvent: (event) =>
+        this.shouldReturnMaxUserId(event)
+          ? this.buildMaxUserIdResponse(event)
+          : null,
+    });
 
     return { ok: true };
   }
 
-  private async acknowledgeIfNeeded(event: IncomingEvent): Promise<void> {
-    if (event.type === 'button.callback') {
-      await this.maxAdapter.answerCallback(event);
-    }
+  private assertWebhookSecret(actualSecret: string | undefined): void {
+    const expectedSecret = this.configService.get('max.webhookSecret', {
+      infer: true,
+    });
+
+    assertWebhookSecret(
+      actualSecret,
+      expectedSecret,
+      'Invalid MAX webhook secret.',
+    );
   }
 
-  private toContext(event: IncomingEvent): ScenarioContext {
+  private shouldReturnMaxUserId(event: IncomingEvent): boolean {
+    return event.payload?.action === MAX_GET_MY_ID_ACTION;
+  }
+
+  private buildMaxUserIdResponse(event: IncomingEvent): BotResponse {
     return {
-      channel: event.channel,
-      chatId: event.chatId,
-      userId: event.userId,
-      correlationId: event.correlationId ?? event.id,
-      now: event.occurredAt,
-      currentState: '',
+      messages: [
+        {
+          kind: 'text',
+          text: `Ваш ID в MAX: ${event.userId}`,
+          metadata: {
+            temporary: true,
+          },
+        },
+      ],
     };
-  }
-
-  private assertDeliverySucceeded(results: DeliveryResult[]): void {
-    const failed = results.find((result) => result.status === 'failed');
-
-    if (failed) {
-      throw new Error(failed.error?.message ?? 'MAX response delivery failed.');
-    }
   }
 }

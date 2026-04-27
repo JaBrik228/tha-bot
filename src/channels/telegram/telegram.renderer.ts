@@ -1,7 +1,14 @@
 import { Injectable } from '@nestjs/common';
+import { InputFile } from 'grammy';
 import type { InlineKeyboardButton, InlineKeyboardMarkup } from 'grammy/types';
 
-import { BotResponse, ScenarioContext, UiButton, UiMessage } from '@/core/domain';
+import {
+  BotResponse,
+  getUiMessageMediaKey,
+  ScenarioContext,
+  UiButton,
+  UiMessage,
+} from '@/core/domain';
 import {
   MediaAssetService,
   ResolvedMediaAsset,
@@ -25,7 +32,7 @@ export interface TelegramTextOutboundMessage {
 export interface TelegramMediaOutboundMessage {
   method: 'sendPhoto' | 'sendVideo' | 'sendDocument';
   chatId: string;
-  media: string;
+  media: string | InputFile;
   caption?: string;
   options: TelegramMessageOptions;
 }
@@ -48,7 +55,7 @@ export class TelegramRenderer {
     context: ScenarioContext,
   ): Promise<TelegramOutboundMessage> {
     const options = this.buildOptions(message);
-    const mediaKey = this.getMediaKey(message);
+    const mediaKey = getUiMessageMediaKey(message);
 
     if (!mediaKey) {
       return {
@@ -59,13 +66,9 @@ export class TelegramRenderer {
       };
     }
 
-    const asset = await this.mediaAssetService.resolveForChannel(
-      mediaKey,
-      context.channel,
-    );
-    const media = this.getMediaReference(asset);
+    const asset = await this.resolvePhotoAsset(mediaKey, context);
 
-    if (!asset || !media) {
+    if (!asset) {
       return {
         method: 'sendMessage',
         chatId: context.chatId,
@@ -75,9 +78,9 @@ export class TelegramRenderer {
     }
 
     return {
-      method: this.selectMediaMethod(asset),
+      method: 'sendPhoto',
       chatId: context.chatId,
-      media,
+      media: asset.media,
       caption: message.text,
       options,
     };
@@ -119,31 +122,45 @@ export class TelegramRenderer {
     };
   }
 
-  private getMediaKey(message: UiMessage): string | undefined {
-    const mediaKey = message.metadata?.mediaKey;
+  private getMediaReference(
+    asset: ResolvedMediaAsset | null,
+  ): string | InputFile | null {
+    if (!asset) {
+      return null;
+    }
 
-    return typeof mediaKey === 'string' && mediaKey.trim() !== ''
-      ? mediaKey
-      : undefined;
+    if (asset.externalMediaId) {
+      return asset.externalMediaId;
+    }
+
+    if (asset.localPath) {
+      return new InputFile(asset.localPath, asset.fileName);
+    }
+
+    return asset.url ?? null;
   }
 
-  private getMediaReference(asset: ResolvedMediaAsset | null): string | null {
-    return asset?.externalMediaId ?? asset?.url ?? null;
+  private async resolvePhotoAsset(
+    mediaKey: string,
+    context: ScenarioContext,
+  ): Promise<{ media: string | InputFile } | null> {
+    const asset = await this.mediaAssetService.resolveForChannel(
+      mediaKey,
+      context.channel,
+    );
+
+    if (!asset || !this.isPhotoAsset(asset)) {
+      return null;
+    }
+
+    const media = this.getMediaReference(asset);
+
+    return media ? { media } : null;
   }
 
-  private selectMediaMethod(
-    asset: ResolvedMediaAsset,
-  ): TelegramMediaOutboundMessage['method'] {
+  private isPhotoAsset(asset: ResolvedMediaAsset): boolean {
     const mimeType = asset.mimeType?.toLowerCase() ?? '';
 
-    if (mimeType.startsWith('image/') && mimeType !== 'image/gif') {
-      return 'sendPhoto';
-    }
-
-    if (mimeType.startsWith('video/')) {
-      return 'sendVideo';
-    }
-
-    return 'sendDocument';
+    return mimeType === '' || mimeType.startsWith('image/');
   }
 }
