@@ -2,10 +2,10 @@ import {
   ContentProvider,
   IncomingEvent,
   ScenarioContext,
+  UI_ACTIONS,
 } from '@/core/domain';
 import { LeadsService, ReservationLeadFactory } from '@/core/leads';
 import {
-  RESERVATION_ACTIONS,
   RESERVATION_STATES,
   ReservationHandler,
 } from '@/core/scenarios/reservation.handler';
@@ -39,7 +39,7 @@ describe('ReservationHandler', () => {
           id: 'main.reserve',
           label: '🖊 Забронировать стол',
           kind: 'callback' as const,
-          value: RESERVATION_ACTIONS.start,
+          value: UI_ACTIONS.startReservation,
         },
       ],
     ],
@@ -55,6 +55,7 @@ describe('ReservationHandler', () => {
 
       return Promise.reject(new Error(`Unexpected text key "${key}"`));
     }),
+    getCarousel: jest.fn(),
     getScreen: jest.fn((screenId: string) => {
       if (screenId === 'main_menu') {
         return Promise.resolve({ id: screenId, message: mainMenuMessage });
@@ -88,7 +89,7 @@ describe('ReservationHandler', () => {
   });
 
   it('START_RESERVATION asks for date/time', async () => {
-    const event = createActionEvent(RESERVATION_ACTIONS.start);
+    const event = createActionEvent(UI_ACTIONS.startReservation);
 
     expect(handler.canHandle(event, baseContext())).toBe(true);
 
@@ -299,7 +300,7 @@ describe('ReservationHandler', () => {
   it('CANCEL action from a reservation state resets to idle and shows main menu', async () => {
     await expect(
       handler.handle(
-        createActionEvent(RESERVATION_ACTIONS.cancel),
+        createActionEvent(UI_ACTIONS.cancel),
         baseContext({ currentState: RESERVATION_STATES.awaitGuestCount }),
       ),
     ).resolves.toEqual({

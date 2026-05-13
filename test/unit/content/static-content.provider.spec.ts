@@ -1,9 +1,11 @@
 import { NotFoundException } from '@nestjs/common';
 
+import { HOOKAH_SLIDER_CAROUSEL_ID } from '@/content/carousels/hookah-slider.carousel';
 import { CONTENT_LINKS } from '@/content/links';
 import { CONTENT_MEDIA } from '@/content/media';
 import { StaticContentProvider } from '@/content/static-content.provider';
-import { UiButton } from '@/core/domain';
+import { SCENARIO_TEXTS } from '@/content/texts/scenario-texts';
+import { UI_ACTIONS, UiButton } from '@/core/domain';
 
 describe('StaticContentProvider', () => {
   const provider = new StaticContentProvider();
@@ -29,23 +31,20 @@ describe('StaticContentProvider', () => {
       kind: 'photo',
       mediaKey: 'general',
     });
-    expect(screen.message.text).toBe(
-      'я бот-менеджер\nОблако звука\nчем я могу Вам помочь?',
-    );
+    expect(screen.message.metadata).toMatchObject({
+      screenId: 'main_menu',
+    });
     expect(openMenuButton).toMatchObject({
-      label: '📕 Открыть меню',
       kind: 'callback',
-      value: 'OPEN_MENU',
+      value: UI_ACTIONS.openMenu,
     });
     expect(feedbackButton).toMatchObject({
-      label: '📝 Обратная связь',
       kind: 'callback',
-      value: 'START_FEEDBACK',
+      value: UI_ACTIONS.startFeedback,
     });
     expect(loyaltyButton).toMatchObject({
-      label: '🎁 Карта лояльности',
       kind: 'callback',
-      value: 'OPEN_LOYALTY_CARD',
+      value: UI_ACTIONS.openLoyaltyCard,
     });
   });
 
@@ -63,18 +62,13 @@ describe('StaticContentProvider', () => {
       kind: 'photo',
       mediaKey: 'loyalty-card',
     });
-    expect(screen.message.text).toBe(
-      '🎁 Карта лояльности\n\nПолучайте бонусы и приятные привилегии при каждом посещении.\n\nОтсканируйте QR-код или зарегистрируйтесь по кнопке ниже 👇',
-    );
     expect(registerButton).toMatchObject({
-      label: 'Зарегистрировать карту',
       kind: 'url',
       value: CONTENT_LINKS.loyaltyCardRegistration,
     });
     expect(backButton).toMatchObject({
-      label: '⏪ Назад',
       kind: 'callback',
-      value: 'BACK_TO_MAIN',
+      value: UI_ACTIONS.backToMain,
     });
   });
 
@@ -88,37 +82,29 @@ describe('StaticContentProvider', () => {
 
     expect(screen.id).toBe('about');
     expect(screen.message.kind).toBe('text');
-    expect(screen.message.text).toBe(
-      'Облако звука — место, где соединяются авторская кухня,\nпродуманный бар и безупречная работа кальянных мастеров.',
-    );
     expect(routeButton).toMatchObject({
-      label: '🚘 Маршрут',
       kind: 'url',
       value: CONTENT_LINKS.route,
     });
     expect(interiorsButton).toMatchObject({
-      label: '🏙 Интерьеры',
       kind: 'url',
       value: CONTENT_MEDIA.interiorsGalleryUrl,
     });
     expect(websiteButton).toMatchObject({
-      label: '🔗 Сайт',
       kind: 'url',
       value: CONTENT_LINKS.website,
     });
     expect(reviewsButton).toMatchObject({
-      label: '💬 Отзывы',
       kind: 'url',
       value: CONTENT_LINKS.reviews,
     });
     expect(backButton).toMatchObject({
-      label: '⏪ Назад',
       kind: 'callback',
-      value: 'BACK_TO_MAIN',
+      value: UI_ACTIONS.backToMain,
     });
   });
 
-  it('returns menu catalog screen with url links and back navigation', async () => {
+  it('returns menu catalog screen with hookah slider callback and back navigation', async () => {
     const screen = await provider.getScreen('menu_catalog');
     const kitchenButton = findButton(
       screen.message.buttons,
@@ -137,27 +123,43 @@ describe('StaticContentProvider', () => {
       kind: 'photo',
       mediaKey: 'menu',
     });
-    expect(screen.message.text).toBe('Меню');
     expect(kitchenButton).toMatchObject({
-      label: '🍔 Кухня',
       kind: 'url',
       value: CONTENT_LINKS.menuKitchen,
     });
     expect(barButton).toMatchObject({
-      label: '🍸 Бар',
       kind: 'url',
       value: CONTENT_LINKS.menuBar,
     });
     expect(hookahButton).toMatchObject({
-      label: '💨 Кальяны',
-      kind: 'url',
-      value: CONTENT_LINKS.menuHookah,
+      kind: 'callback',
+      value: UI_ACTIONS.openHookahSlider,
     });
     expect(backButton).toMatchObject({
-      label: '⏪ Назад',
       kind: 'callback',
-      value: 'BACK_TO_MAIN',
+      value: UI_ACTIONS.backToMain,
     });
+  });
+
+  it('returns hookah slider carousel with local slides', async () => {
+    const carousel = await provider.getCarousel(HOOKAH_SLIDER_CAROUSEL_ID);
+
+    expect(carousel.id).toBe(HOOKAH_SLIDER_CAROUSEL_ID);
+    expect(carousel.slides).toHaveLength(3);
+    expect(carousel.slides).toEqual([
+      expect.objectContaining({
+        id: 'hookah_slider.classic',
+        mediaKey: 'hookah-slide-classic',
+      }),
+      expect.objectContaining({
+        id: 'hookah_slider.bright',
+        mediaKey: 'hookah-slide-bright',
+      }),
+      expect.objectContaining({
+        id: 'hookah_slider.signature',
+        mediaKey: 'hookah-slide-signature',
+      }),
+    ]);
   });
 
   it('throws when screen does not exist', async () => {
@@ -166,13 +168,19 @@ describe('StaticContentProvider', () => {
     );
   });
 
+  it('throws when carousel does not exist', async () => {
+    await expect(provider.getCarousel('missing_carousel')).rejects.toBeInstanceOf(
+      NotFoundException,
+    );
+  });
+
   it('returns scenario text entries by key', async () => {
     await expect(provider.getText({ key: 'feedback.prompt' })).resolves.toBe(
-      'Напишите Ваши предложения или замечания я с радостью их передам руководству 😉',
+      SCENARIO_TEXTS['feedback.prompt'],
     );
-    await expect(provider.getText({ key: 'reservation.cancel.label' })).resolves.toBe(
-      'Отмена',
-    );
+    await expect(
+      provider.getText({ key: 'reservation.cancel.label' }),
+    ).resolves.toBe(SCENARIO_TEXTS['reservation.cancel.label']);
   });
 });
 

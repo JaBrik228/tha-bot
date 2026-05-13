@@ -18,6 +18,7 @@ describe('FlowEngineService', () => {
 
   const contentProvider: jest.Mocked<ContentProvider> = {
     getText: jest.fn(),
+    getCarousel: jest.fn(),
     getScreen: jest.fn().mockResolvedValue({
       id: 'main_menu',
       message: mainMenuMessage,

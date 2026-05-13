@@ -2,17 +2,15 @@ import { Inject, Injectable } from '@nestjs/common';
 
 import { ContentProvider, CONTENT_PROVIDER } from '@/core/domain/ports';
 import {
+  CONTENT_IDS,
   IncomingEvent,
   ScenarioContext,
   ScenarioHandleResult,
   ScenarioHandler,
+  UI_ACTIONS,
 } from '@/core/domain';
 
-import {
-  buildScreenResult,
-  getEventAction,
-  NAVIGATION_ACTIONS,
-} from './navigation-handler.utils';
+import { buildScreenResult, getEventAction } from './navigation-handler.utils';
 
 @Injectable()
 export class MenuCatalogHandler implements ScenarioHandler {
@@ -24,7 +22,7 @@ export class MenuCatalogHandler implements ScenarioHandler {
   canHandle(event: IncomingEvent, context: ScenarioContext): boolean {
     void context;
 
-    return getEventAction(event) === NAVIGATION_ACTIONS.openMenu;
+    return getEventAction(event) === UI_ACTIONS.openMenu;
   }
 
   async handle(
@@ -35,6 +33,6 @@ export class MenuCatalogHandler implements ScenarioHandler {
       throw new Error('MenuCatalogHandler received unsupported input');
     }
 
-    return buildScreenResult(this.contentProvider, 'menu_catalog');
+    return buildScreenResult(this.contentProvider, CONTENT_IDS.menuCatalogScreen);
   }
 }

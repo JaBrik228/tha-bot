@@ -2,13 +2,10 @@ import {
   ContentProvider,
   IncomingEvent,
   ScenarioContext,
+  UI_ACTIONS,
 } from '@/core/domain';
 import { FeedbackLeadFactory, LeadsService } from '@/core/leads';
-import {
-  FEEDBACK_ACTIONS,
-  FEEDBACK_STATES,
-  FeedbackHandler,
-} from '@/core/scenarios/feedback.handler';
+import { FEEDBACK_STATES, FeedbackHandler } from '@/core/scenarios/feedback.handler';
 
 describe('FeedbackHandler', () => {
   const scenarioTexts: Record<string, string> = {
@@ -30,7 +27,7 @@ describe('FeedbackHandler', () => {
           id: 'main.feedback',
           label: '📝 Обратная связь',
           kind: 'callback' as const,
-          value: FEEDBACK_ACTIONS.start,
+          value: UI_ACTIONS.startFeedback,
         },
       ],
     ],
@@ -46,6 +43,7 @@ describe('FeedbackHandler', () => {
 
       return Promise.reject(new Error(`Unexpected text key "${key}"`));
     }),
+    getCarousel: jest.fn(),
     getScreen: jest.fn((screenId: string) => {
       if (screenId === 'main_menu') {
         return Promise.resolve({ id: screenId, message: mainMenuMessage });
@@ -79,7 +77,7 @@ describe('FeedbackHandler', () => {
   });
 
   it('START_FEEDBACK asks for feedback text', async () => {
-    const event = createActionEvent(FEEDBACK_ACTIONS.start);
+    const event = createActionEvent(UI_ACTIONS.startFeedback);
 
     expect(handler.canHandle(event, baseContext())).toBe(true);
 

@@ -20,6 +20,7 @@ describe('Navigation scenario handlers', () => {
 
   const contentProvider: jest.Mocked<ContentProvider> = {
     getText: jest.fn(),
+    getCarousel: jest.fn(),
     getScreen: jest.fn((screenId: string) => {
       if (screenId === 'main_menu') {
         return Promise.resolve({ id: screenId, message: mainMenuMessage });

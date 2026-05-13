@@ -1,7 +1,6 @@
 export const CONTENT_LINKS = {
   menuKitchen: 'https://oblako-zvuka.ru/kitchen',
   menuBar: 'https://oblako-zvuka.ru/#rec2195051241',
-  menuHookah: 'https://example.com/menu/hookah',
   route:
     'https://yandex.com/maps/org/cloud_of_sound/213469229339/?ll=37.493667%2C55.792739&z=17.4',
   website: 'https://oblako-zvuka.ru',

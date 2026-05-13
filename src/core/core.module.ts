@@ -17,6 +17,7 @@ import {
 } from './leads';
 import { AboutHandler } from './scenarios/about.handler';
 import { FeedbackHandler } from './scenarios/feedback.handler';
+import { HookahSliderHandler } from './scenarios/hookah-slider.handler';
 import { LoyaltyCardHandler } from './scenarios/loyalty-card.handler';
 import { MainMenuHandler } from './scenarios/main-menu.handler';
 import { MenuCatalogHandler } from './scenarios/menu-catalog.handler';
@@ -28,6 +29,7 @@ const scenarioHandlersProvider = {
     mainMenuHandler: MainMenuHandler,
     menuCatalogHandler: MenuCatalogHandler,
     aboutHandler: AboutHandler,
+    hookahSliderHandler: HookahSliderHandler,
     loyaltyCardHandler: LoyaltyCardHandler,
     reservationHandler: ReservationHandler,
     feedbackHandler: FeedbackHandler,
@@ -35,6 +37,7 @@ const scenarioHandlersProvider = {
     mainMenuHandler,
     menuCatalogHandler,
     aboutHandler,
+    hookahSliderHandler,
     loyaltyCardHandler,
     reservationHandler,
     feedbackHandler,
@@ -43,6 +46,7 @@ const scenarioHandlersProvider = {
     MainMenuHandler,
     MenuCatalogHandler,
     AboutHandler,
+    HookahSliderHandler,
     LoyaltyCardHandler,
     ReservationHandler,
     FeedbackHandler,
@@ -54,6 +58,7 @@ const scenarioHandlersProvider = {
     MainMenuHandler,
     MenuCatalogHandler,
     AboutHandler,
+    HookahSliderHandler,
     LoyaltyCardHandler,
     ReservationHandler,
     FeedbackHandler,

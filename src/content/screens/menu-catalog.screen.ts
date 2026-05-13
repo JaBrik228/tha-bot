@@ -1,9 +1,10 @@
 import { CONTENT_LINKS } from '../links';
 import { CONTENT_MEDIA } from '../media';
 import { ScreenDefinition } from '../screen-definition';
+import { CONTENT_IDS, UI_ACTIONS } from '@/core/domain';
 
 export const MENU_CATALOG_SCREEN: ScreenDefinition = {
-  id: 'menu_catalog',
+  id: CONTENT_IDS.menuCatalogScreen,
   message: {
     kind: 'text',
     text: 'Меню',
@@ -32,8 +33,8 @@ export const MENU_CATALOG_SCREEN: ScreenDefinition = {
         {
           id: 'menu_catalog.hookah',
           label: '💨 Кальяны',
-          kind: 'url',
-          value: CONTENT_LINKS.menuHookah,
+          kind: 'callback',
+          value: UI_ACTIONS.openHookahSlider,
         },
       ],
       [
@@ -41,12 +42,12 @@ export const MENU_CATALOG_SCREEN: ScreenDefinition = {
           id: 'menu_catalog.back',
           label: '⏪ Назад',
           kind: 'callback',
-          value: 'BACK_TO_MAIN',
+          value: UI_ACTIONS.backToMain,
         },
       ],
     ],
     metadata: {
-      screenId: 'menu_catalog',
+      screenId: CONTENT_IDS.menuCatalogScreen,
     },
   },
 };

@@ -1,4 +1,8 @@
-import { Channel, ScreenDefinition } from '../types';
+import type {
+  Channel,
+  MediaCarouselDefinition,
+  ScreenDefinition,
+} from '../types';
 
 export const CONTENT_PROVIDER = Symbol('CONTENT_PROVIDER');
 
@@ -12,4 +16,5 @@ export interface ContentLookup {
 export interface ContentProvider {
   getText(lookup: ContentLookup): Promise<string>;
   getScreen(screenId: string): Promise<ScreenDefinition>;
+  getCarousel(carouselId: string): Promise<MediaCarouselDefinition>;
 }

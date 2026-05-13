@@ -4,6 +4,7 @@ import {
   findButton,
 } from '../support/flow-harness';
 import { isRecord } from '@/common/type-guards';
+import { UI_ACTIONS } from '@/core/domain';
 
 describe.each(['telegram', 'max'] as const)(
   'bot E2E flows through fake %s channel',
@@ -15,9 +16,11 @@ describe.each(['telegram', 'max'] as const)(
       const response = await channel.sendText('/start');
 
       expect(response.messages).toHaveLength(1);
-      expect(findButton(response.messages[0]?.buttons, 'OPEN_MENU')).toBeDefined();
       expect(
-        findButton(response.messages[0]?.buttons, 'START_RESERVATION'),
+        findButton(response.messages[0]?.buttons, UI_ACTIONS.openMenu),
+      ).toBeDefined();
+      expect(
+        findButton(response.messages[0]?.buttons, UI_ACTIONS.startReservation),
       ).toBeDefined();
     });
 
@@ -25,13 +28,15 @@ describe.each(['telegram', 'max'] as const)(
       const harness = createFlowTestHarness();
       const channel = new FakeChannelClient(harness.flowEngine, channelName);
 
-      const menuResponse = await channel.press('OPEN_MENU');
-      const backResponse = await channel.press('BACK_TO_MAIN');
+      const menuResponse = await channel.press(UI_ACTIONS.openMenu);
+      const backResponse = await channel.press(UI_ACTIONS.backToMain);
 
       expect(menuResponse.messages[0]?.metadata).toMatchObject({
         screenId: 'menu_catalog',
       });
-      expect(findButton(menuResponse.messages[0]?.buttons, 'BACK_TO_MAIN')).toBeDefined();
+      expect(
+        findButton(menuResponse.messages[0]?.buttons, UI_ACTIONS.backToMain),
+      ).toBeDefined();
       expect(backResponse.messages[0]?.metadata).toMatchObject({
         screenId: 'main_menu',
       });
@@ -42,11 +47,42 @@ describe.each(['telegram', 'max'] as const)(
       });
     });
 
+    it('open menu -> hookah slider -> back to menu', async () => {
+      const harness = createFlowTestHarness();
+      const channel = new FakeChannelClient(harness.flowEngine, channelName);
+
+      const menuResponse = await channel.press(UI_ACTIONS.openMenu);
+      const firstSlideResponse = await channel.press(UI_ACTIONS.openHookahSlider);
+      const backToMenuResponse = await channel.press(
+        UI_ACTIONS.hookahSliderBackToMenu,
+      );
+
+      expect(
+        findButton(menuResponse.messages[0]?.buttons, UI_ACTIONS.openHookahSlider),
+      ).toBeDefined();
+      expect(firstSlideResponse.messages[0]?.metadata).toMatchObject({
+        screenId: 'hookah_slider',
+        slideIndex: 0,
+        slideCount: 3,
+      });
+      expect(backToMenuResponse.messages[0]?.metadata).toMatchObject({
+        screenId: 'menu_catalog',
+      });
+      expect(
+        harness.conversationStore.get(channel.channel, channel.chatId),
+      ).toMatchObject({
+        currentState: 'menu_catalog',
+        stateData: {
+          screenId: 'menu_catalog',
+        },
+      });
+    });
+
     it('reservation full flow -> lead created', async () => {
       const harness = createFlowTestHarness();
       const channel = new FakeChannelClient(harness.flowEngine, channelName);
 
-      await channel.press('START_RESERVATION');
+      await channel.press(UI_ACTIONS.startReservation);
       await channel.sendText('May 1 at 20:00');
       await channel.sendText('2');
       const response = await channel.sendText('+7 999 111 22 33');
@@ -77,7 +113,7 @@ describe.each(['telegram', 'max'] as const)(
       const harness = createFlowTestHarness();
       const channel = new FakeChannelClient(harness.flowEngine, channelName);
 
-      await channel.press('START_FEEDBACK');
+      await channel.press(UI_ACTIONS.startFeedback);
       const response = await channel.sendText('Great service and music.');
 
       expect(response.messages[0]?.metadata).toMatchObject({
@@ -99,8 +135,8 @@ describe.each(['telegram', 'max'] as const)(
       const harness = createFlowTestHarness();
       const channel = new FakeChannelClient(harness.flowEngine, channelName);
 
-      const loyaltyResponse = await channel.press('OPEN_LOYALTY_CARD');
-      const backResponse = await channel.press('BACK_TO_MAIN');
+      const loyaltyResponse = await channel.press(UI_ACTIONS.openLoyaltyCard);
+      const backResponse = await channel.press(UI_ACTIONS.backToMain);
 
       expect(loyaltyResponse.messages[0]?.metadata).toMatchObject({
         screenId: 'loyalty_card',
@@ -108,7 +144,9 @@ describe.each(['telegram', 'max'] as const)(
       expect(
         findButton(loyaltyResponse.messages[0]?.buttons, 'https://pbc.su/RsvSdD'),
       ).toBeDefined();
-      expect(findButton(loyaltyResponse.messages[0]?.buttons, 'BACK_TO_MAIN')).toBeDefined();
+      expect(
+        findButton(loyaltyResponse.messages[0]?.buttons, UI_ACTIONS.backToMain),
+      ).toBeDefined();
       expect(backResponse.messages[0]?.metadata).toMatchObject({
         screenId: 'main_menu',
       });
