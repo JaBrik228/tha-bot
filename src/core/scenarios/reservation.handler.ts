@@ -1,14 +1,15 @@
 import { Inject, Injectable } from '@nestjs/common';
 
 import { isRecord } from '@/common/type-guards';
-import { CONTENT_MEDIA } from '@/content/media';
 import {
+  CONTENT_IDS,
   ContentProvider,
   CONTENT_PROVIDER,
   IncomingEvent,
   ScenarioContext,
   ScenarioHandleResult,
   ScenarioHandler,
+  UI_ACTIONS,
   UiButton,
   UiMessage,
 } from '@/core/domain';
@@ -27,11 +28,6 @@ import {
   validateContact,
   validateGuestCount,
 } from './reservation.validators';
-
-export const RESERVATION_ACTIONS = {
-  start: 'START_RESERVATION',
-  cancel: 'CANCEL',
-} as const;
 
 export const RESERVATION_STATES = {
   awaitDateTime: 'reservation.await_date_time',
@@ -52,7 +48,7 @@ const CANCEL_BUTTON: UiButton = {
   id: 'reservation.cancel',
   label: 'Cancel',
   kind: 'callback',
-  value: RESERVATION_ACTIONS.cancel,
+  value: UI_ACTIONS.cancel,
 };
 
 @Injectable()
@@ -214,7 +210,7 @@ export class ReservationHandler implements ScenarioHandler {
             text: await this.contentProvider.getText({ key: 'reservation.success' }),
             media: {
               kind: 'photo',
-              mediaKey: CONTENT_MEDIA.reservationSuccessImageKey,
+              mediaKey: CONTENT_IDS.reservationSuccessImage,
             },
             buttons: mainMenu.message.buttons,
             metadata: {
@@ -264,15 +260,15 @@ export class ReservationHandler implements ScenarioHandler {
 
 function isStartReservation(event: IncomingEvent): boolean {
   return (
-    getEventAction(event) === RESERVATION_ACTIONS.start ||
-    event.text?.trim() === RESERVATION_ACTIONS.start
+    getEventAction(event) === UI_ACTIONS.startReservation ||
+    event.text?.trim() === UI_ACTIONS.startReservation
   );
 }
 
 function isCancelReservation(event: IncomingEvent): boolean {
   return (
     isCancelCommand(event) ||
-    getEventAction(event)?.toUpperCase() === RESERVATION_ACTIONS.cancel
+    getEventAction(event)?.toUpperCase() === UI_ACTIONS.cancel
   );
 }
 

@@ -1,8 +1,9 @@
 import { CONTENT_MEDIA } from '../media';
 import { ScreenDefinition } from '../screen-definition';
+import { CONTENT_IDS, UI_ACTIONS } from '@/core/domain';
 
 export const MAIN_MENU_SCREEN: ScreenDefinition = {
-  id: 'main_menu',
+  id: CONTENT_IDS.mainMenuScreen,
   message: {
     kind: 'text',
     text: 'я бот-менеджер\nОблако звука\nчем я могу Вам помочь?',
@@ -16,7 +17,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
           id: 'main_menu.open_menu',
           label: '📕 Открыть меню',
           kind: 'callback',
-          value: 'OPEN_MENU',
+          value: UI_ACTIONS.openMenu,
         },
       ],
       [
@@ -24,7 +25,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
           id: 'main_menu.book_table',
           label: '🖊 Забронировать стол',
           kind: 'callback',
-          value: 'START_RESERVATION',
+          value: UI_ACTIONS.startReservation,
         },
       ],
       [
@@ -32,7 +33,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
           id: 'main_menu.about',
           label: '🔎 О нас',
           kind: 'callback',
-          value: 'OPEN_ABOUT',
+          value: UI_ACTIONS.openAbout,
         },
       ],
       [
@@ -40,7 +41,7 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
           id: 'main_menu.feedback',
           label: '📝 Обратная связь',
           kind: 'callback',
-          value: 'START_FEEDBACK',
+          value: UI_ACTIONS.startFeedback,
         },
       ],
       [
@@ -48,12 +49,12 @@ export const MAIN_MENU_SCREEN: ScreenDefinition = {
           id: 'main_menu.loyalty_card',
           label: '🎁 Карта лояльности',
           kind: 'callback',
-          value: 'OPEN_LOYALTY_CARD',
+          value: UI_ACTIONS.openLoyaltyCard,
         },
       ],
     ],
     metadata: {
-      screenId: 'main_menu',
+      screenId: CONTENT_IDS.mainMenuScreen,
     },
   },
 };

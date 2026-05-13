@@ -4,6 +4,7 @@ import type { AttachmentRequest, Button } from '@maxhub/max-bot-api/types';
 
 import {
   BotResponse,
+  CONTENT_IDS,
   getUiMessageMediaKey,
   ScenarioContext,
   UiButton,
@@ -124,7 +125,7 @@ export class MaxRenderer {
   private withTemporaryUserIdButton(message: UiMessage): UiButton[][] {
     const buttons = message.buttons ?? [];
 
-    if (message.metadata?.screenId !== 'main_menu') {
+    if (message.metadata?.screenId !== CONTENT_IDS.mainMenuScreen) {
       return buttons;
     }
 

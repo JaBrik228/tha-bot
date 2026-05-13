@@ -7,6 +7,7 @@ import {
   ScenarioContext,
   ScenarioHandleResult,
   ScenarioHandler,
+  UI_ACTIONS,
   UiButton,
   UiMessage,
 } from '@/core/domain';
@@ -19,11 +20,6 @@ import {
 
 import { getEventAction, isCancelCommand } from './navigation-handler.utils';
 
-export const FEEDBACK_ACTIONS = {
-  start: 'START_FEEDBACK',
-  cancel: 'CANCEL',
-} as const;
-
 export const FEEDBACK_STATES = {
   awaitText: 'feedback.await_text',
   completed: 'feedback.completed',
@@ -35,7 +31,7 @@ const CANCEL_BUTTON: UiButton = {
   id: 'feedback.cancel',
   label: 'Cancel',
   kind: 'callback',
-  value: FEEDBACK_ACTIONS.cancel,
+  value: UI_ACTIONS.cancel,
 };
 
 @Injectable()
@@ -157,15 +153,15 @@ export class FeedbackHandler implements ScenarioHandler {
 
 function isStartFeedback(event: IncomingEvent): boolean {
   return (
-    getEventAction(event) === FEEDBACK_ACTIONS.start ||
-    event.text?.trim() === FEEDBACK_ACTIONS.start
+    getEventAction(event) === UI_ACTIONS.startFeedback ||
+    event.text?.trim() === UI_ACTIONS.startFeedback
   );
 }
 
 function isCancelFeedback(event: IncomingEvent): boolean {
   return (
     isCancelCommand(event) ||
-    getEventAction(event)?.toUpperCase() === FEEDBACK_ACTIONS.cancel
+    getEventAction(event)?.toUpperCase() === UI_ACTIONS.cancel
   );
 }
 

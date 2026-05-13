@@ -6,13 +6,10 @@ import {
   ScenarioContext,
   ScenarioHandleResult,
   ScenarioHandler,
+  UI_ACTIONS,
 } from '@/core/domain';
 
-import {
-  buildScreenResult,
-  getEventAction,
-  NAVIGATION_ACTIONS,
-} from './navigation-handler.utils';
+import { buildScreenResult, getEventAction } from './navigation-handler.utils';
 
 @Injectable()
 export class LoyaltyCardHandler implements ScenarioHandler {
@@ -24,7 +21,7 @@ export class LoyaltyCardHandler implements ScenarioHandler {
   canHandle(event: IncomingEvent, context: ScenarioContext): boolean {
     void context;
 
-    return getEventAction(event) === NAVIGATION_ACTIONS.openLoyaltyCard;
+    return getEventAction(event) === UI_ACTIONS.openLoyaltyCard;
   }
 
   async handle(

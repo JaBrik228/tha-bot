@@ -6,6 +6,7 @@ import {
   ScenarioContext,
   ScenarioHandleResult,
   ScenarioHandler,
+  UI_ACTIONS,
 } from '@/core/domain';
 
 import { MAIN_MENU_SCREEN_ID } from '../flow/flow.constants';
@@ -15,7 +16,6 @@ import {
   getEventAction,
   isCancelCommand,
   isStartCommand,
-  NAVIGATION_ACTIONS,
 } from './navigation-handler.utils';
 
 @Injectable()
@@ -31,7 +31,7 @@ export class MainMenuHandler implements ScenarioHandler {
     return (
       isStartCommand(event) ||
       isCancelCommand(event) ||
-      getEventAction(event) === NAVIGATION_ACTIONS.backToMain
+      getEventAction(event) === UI_ACTIONS.backToMain
     );
   }
 

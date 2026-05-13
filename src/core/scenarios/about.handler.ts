@@ -6,13 +6,10 @@ import {
   ScenarioContext,
   ScenarioHandleResult,
   ScenarioHandler,
+  UI_ACTIONS,
 } from '@/core/domain';
 
-import {
-  buildScreenResult,
-  getEventAction,
-  NAVIGATION_ACTIONS,
-} from './navigation-handler.utils';
+import { buildScreenResult, getEventAction } from './navigation-handler.utils';
 
 @Injectable()
 export class AboutHandler implements ScenarioHandler {
@@ -24,7 +21,7 @@ export class AboutHandler implements ScenarioHandler {
   canHandle(event: IncomingEvent, context: ScenarioContext): boolean {
     void context;
 
-    return getEventAction(event) === NAVIGATION_ACTIONS.openAbout;
+    return getEventAction(event) === UI_ACTIONS.openAbout;
   }
 
   async handle(

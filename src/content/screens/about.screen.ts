@@ -1,6 +1,7 @@
 import { CONTENT_LINKS } from '../links';
 import { CONTENT_MEDIA } from '../media';
 import { ScreenDefinition } from '../screen-definition';
+import { UI_ACTIONS } from '@/core/domain';
 
 export const ABOUT_SCREEN: ScreenDefinition = {
   id: 'about',
@@ -41,7 +42,7 @@ export const ABOUT_SCREEN: ScreenDefinition = {
           id: 'about.back',
           label: '⏪ Назад',
           kind: 'callback',
-          value: 'BACK_TO_MAIN',
+          value: UI_ACTIONS.backToMain,
         },
       ],
     ],

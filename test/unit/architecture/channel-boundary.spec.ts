@@ -9,9 +9,13 @@ const forbiddenImportSpecifiers = [
   /^grammy(?:\/|$)/i,
   /^@maxhub\/max-bot-api(?:\/|$)/i,
   /^@\/channels(?:\/|$)/i,
+  /^@\/content(?:\/|$)/i,
   /^@app\/channels(?:\/|$)/i,
+  /^@app\/content(?:\/|$)/i,
   /^src\/channels(?:\/|$)/i,
+  /^src\/content(?:\/|$)/i,
   /(?:^|\/|\\)channels(?:\/|\\)/i,
+  /(?:^|\/|\\)content(?:\/|\\)/i,
 ];
 
 const forbiddenScenarioTerms = [
