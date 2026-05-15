@@ -145,19 +145,31 @@ describe('StaticContentProvider', () => {
     const carousel = await provider.getCarousel(HOOKAH_SLIDER_CAROUSEL_ID);
 
     expect(carousel.id).toBe(HOOKAH_SLIDER_CAROUSEL_ID);
-    expect(carousel.slides).toHaveLength(3);
+    expect(carousel.slides).toHaveLength(6);
     expect(carousel.slides).toEqual([
       expect.objectContaining({
         id: 'hookah_slider.classic',
-        mediaKey: 'hookah-slide-classic',
+        mediaKey: 'classic_hookah',
       }),
       expect.objectContaining({
-        id: 'hookah_slider.bright',
-        mediaKey: 'hookah-slide-bright',
+        id: 'hookah_slider.pineapple',
+        mediaKey: 'pineapple_hookah',
       }),
       expect.objectContaining({
-        id: 'hookah_slider.signature',
-        mediaKey: 'hookah-slide-signature',
+        id: 'hookah_slider.grapefruit',
+        mediaKey: 'grapefruit_hookah',
+      }),
+      expect.objectContaining({
+        id: 'hookah_slider.pomegranate',
+        mediaKey: 'pomegranate_hookah',
+      }),
+      expect.objectContaining({
+        id: 'hookah_slider.cloud-of-sound',
+        mediaKey: 'cloud_of_sound_hookah',
+      }),
+      expect.objectContaining({
+        id: 'hookah_slider.caribbean-cloud',
+        mediaKey: 'caribbean_cloud_hookah',
       }),
     ]);
   });

@@ -63,7 +63,7 @@ describe.each(['telegram', 'max'] as const)(
       expect(firstSlideResponse.messages[0]?.metadata).toMatchObject({
         screenId: 'hookah_slider',
         slideIndex: 0,
-        slideCount: 3,
+        slideCount: 6,
       });
       expect(backToMenuResponse.messages[0]?.metadata).toMatchObject({
         screenId: 'menu_catalog',

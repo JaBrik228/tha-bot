@@ -9,21 +9,39 @@ export const HOOKAH_SLIDER_CAROUSEL: MediaCarouselDefinition = {
   slides: [
     {
       id: 'hookah_slider.classic',
-      mediaKey: CONTENT_MEDIA_ASSETS.hookahSlideClassic.key,
+      mediaKey: CONTENT_MEDIA_ASSETS.hookahClassic.key,
       caption:
-        'Легкие и сбалансированные кальяны с мягкой тягой и аккуратной подачей вкуса.',
+        'Классическая чаша',
     },
     {
-      id: 'hookah_slider.bright',
-      mediaKey: CONTENT_MEDIA_ASSETS.hookahSlideBright.key,
+      id: 'hookah_slider.pineapple',
+      mediaKey: CONTENT_MEDIA_ASSETS.hookahPineapple.key,
       caption:
-        'Яркие фруктовые и десертные сочетания для тех, кто любит насыщенный аромат.',
+        'На двойной ананасовой чаше',
     },
     {
-      id: 'hookah_slider.signature',
-      mediaKey: CONTENT_MEDIA_ASSETS.hookahSlideSignature.key,
+      id: 'hookah_slider.grapefruit',
+      mediaKey: CONTENT_MEDIA_ASSETS.hookahGrapefruit.key,
       caption:
-        'Фирменные миксы с подбором крепости и вкуса под настроение компании.',
+        'На грейпфруте',
+    },
+    {
+      id: 'hookah_slider.pomegranate',
+      mediaKey: CONTENT_MEDIA_ASSETS.hookahPomegranate.key,
+      caption:
+        'На гранате',
+    },
+    {
+      id: 'hookah_slider.cloud-of-sound',
+      mediaKey: CONTENT_MEDIA_ASSETS.hookahCloudOfSound.key,
+      caption:
+        'Облако звука',
+    },
+    {
+      id: 'hookah_slider.caribbean-cloud',
+      mediaKey: CONTENT_MEDIA_ASSETS.hookahCaribbeanCloud.key,
+      caption:
+        'Карибское облако',
     },
   ],
 } as const;

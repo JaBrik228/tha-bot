@@ -28,19 +28,34 @@ export const CONTENT_MEDIA_ASSETS = {
     mimeType: 'image/png',
   },
   // Temporary local placeholders until dedicated hookah photos are added.
-  hookahSlideClassic: {
-    key: 'hookah-slide-classic',
-    fileName: 'general.png',
+  hookahClassic: {
+    key: 'classic_hookah',
+    fileName: 'classic_hookah.JPEG',
+    mimeType: 'image/jpeg',
+  },
+  hookahGrapefruit: {
+    key: 'grapefruit_hookah',
+    fileName: 'grapefruit_hookah.JPEG',
+    mimeType: 'image/jpeg',
+  },
+  hookahPineapple: {
+    key: 'pineapple_hookah',
+    fileName: 'pineapple_hookah.JPEG',
+    mimeType: 'image/jpeg',
+  },
+  hookahPomegranate: {
+    key: 'pomegranate_hookah',
+    fileName: 'pomegranate_hookah.JPEG',
+    mimeType: 'image/jpeg',
+  },
+  hookahCloudOfSound: {
+    key: 'cloud_of_sound_hookah',
+    fileName: 'cloud_of_sound_hookah.PNG',
     mimeType: 'image/png',
   },
-  hookahSlideBright: {
-    key: 'hookah-slide-bright',
-    fileName: 'menu.png',
-    mimeType: 'image/png',
-  },
-  hookahSlideSignature: {
-    key: 'hookah-slide-signature',
-    fileName: 'reserved.png',
+  hookahCaribbeanCloud: {
+    key: 'caribbean_cloud_hookah',
+    fileName: 'caribbean_cloud_hookah.PNG',
     mimeType: 'image/png',
   },
 } as const satisfies Record<string, ContentMediaAsset>;
